@@ -626,7 +626,7 @@
 <main>
   <div class="wrap">
     <div class="note ok" style="margin-bottom: 16px;">
-              Using <code>react-docgen-typescript</code>. Generation took <strong>6.4s</strong>.
+              Using <code>react-docgen-typescript</code>. Generation took <strong>6.0s</strong>.
             </div>
     <h2 class="section-title">Components</h2>
     <div class="grid" role="list">
@@ -5337,6 +5337,7 @@ The grid uses an AG Grid theme built from the kit&#39;s CSS variables, so it fol
 | `--kit-table-divider-color` | `--ui-border` | The line under the toolbar |
 | `--kit-table-divider-width` | `1px` | Its thickness |
 | `--kit-table-fullscreen-z` | `40` | The z-index of the fullscreen table |
+| `--kit-table-focus-ring` | `--ui-ring-border` | The box around the focused cell, shown while the keyboard is in use |
 
 ## Translation
 
@@ -5344,7 +5345,7 @@ The grid uses an AG Grid theme built from the kit&#39;s CSS variables, so it fol
 
 ## Accessibility
 
-AG Grid provides grid keyboard navigation (arrow keys between cells, Enter to edit) and ARIA grid roles. The kit&#39;s toolbar controls are named: the search box is &quot;Search list&quot;, and the refresh and print buttons are named after what they do. Row action menus are named with `labels.rowActions`.
+AG Grid provides grid keyboard navigation (arrow keys between cells, Enter to edit) and ARIA grid roles. The kit&#39;s toolbar controls are named: the search box is &quot;Search list&quot;, and the refresh and print buttons are named after what they do. Row action menus are named with `labels.rowActions`. Clicking a cell draws no box around it; moving between cells with the arrow keys does, so keyboard users can see where they are.
 
 &lt;Canvas of={Stories.SearchFilters} /&gt;
 

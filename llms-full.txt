@@ -1,4 +1,4 @@
-# C-UI-KIT (@adhamaa/ui-kit) v0.12.0
+# C-UI-KIT (@adhamaa/ui-kit) v0.12.1
 
 > Shared, themeable React 19 UI kit for INFRACIVIC apps, built on ui-sdk (behaviour and accessibility) with the kit's own CSS. Install `@adhamaa/ui-kit` only; it brings ui-sdk, so never install `@ui-sdk/*`. `@adhamaa/ui-kit/table` (DataTable) also needs `ag-grid-community` and `ag-grid-react`; `@adhamaa/ui-kit/form` (react-hook-form fields) needs `react-hook-form`; `@adhamaa/ui-kit/notifications` (NotificationInbox) needs `@novu/react`. Load `@adhamaa/ui-kit/styles.css` once and wrap the app in `UIKitProvider`.
 
@@ -8675,6 +8675,7 @@ The grid uses an AG Grid theme built from the kit's CSS variables, so it follows
 | `--kit-table-divider-color` | `--ui-border` | The line under the toolbar |
 | `--kit-table-divider-width` | `1px` | Its thickness |
 | `--kit-table-fullscreen-z` | `40` | The z-index of the fullscreen table |
+| `--kit-table-focus-ring` | `--ui-ring-border` | The box around the focused cell, shown while the keyboard is in use |
 
 ## Translation
 
@@ -8682,7 +8683,7 @@ The grid uses an AG Grid theme built from the kit's CSS variables, so it follows
 
 ## Accessibility
 
-AG Grid provides grid keyboard navigation (arrow keys between cells, Enter to edit) and ARIA grid roles. The kit's toolbar controls are named: the search box is "Search list", and the refresh and print buttons are named after what they do. Row action menus are named with `labels.rowActions`.
+AG Grid provides grid keyboard navigation (arrow keys between cells, Enter to edit) and ARIA grid roles. The kit's toolbar controls are named: the search box is "Search list", and the refresh and print buttons are named after what they do. Row action menus are named with `labels.rowActions`. Clicking a cell draws no box around it; moving between cells with the arrow keys does, so keyboard users can see where they are.
 
 ```tsx
 const SearchFilters = () => <DataTable
