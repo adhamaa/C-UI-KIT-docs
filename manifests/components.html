@@ -620,13 +620,13 @@
 <header>
   <div class="wrap">
     <h1>Manifest Debugger</h1>
-    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><a class="filter-pill err" data-k="errors" href="#filter-errors">1/44 API error</a><a class="filter-pill info" data-k="infos" href="#filter-infos">3/44 infos</a><span class="filter-pill ok" aria-disabled="true">195 stories ok</span><a class="filter-pill info" data-k="story-warnings" href="#filter-story-warnings">14/195 incomplete snippets</a><a class="filter-pill ok" data-k="docs" href="#filter-docs">52 docs ok</a></div>
+    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><a class="filter-pill err" data-k="errors" href="#filter-errors">1/44 API error</a><a class="filter-pill info" data-k="infos" href="#filter-infos">3/44 infos</a><span class="filter-pill ok" aria-disabled="true">196 stories ok</span><a class="filter-pill info" data-k="story-warnings" href="#filter-story-warnings">15/196 incomplete snippets</a><a class="filter-pill ok" data-k="docs" href="#filter-docs">52 docs ok</a></div>
   </div>
 </header>
 <main>
   <div class="wrap">
     <div class="note ok" style="margin-bottom: 16px;">
-              Using <code>react-docgen-typescript</code>. Generation took <strong>6.7s</strong>.
+              Using <code>react-docgen-typescript</code>. Generation took <strong>6.4s</strong>.
             </div>
     <h2 class="section-title">Components</h2>
     <div class="grid" role="list">
@@ -4709,9 +4709,9 @@ It&#39;s an `IconButton` named &quot;Switch to dark mode&quot; or &quot;Switch t
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> DataTable</h2>
       <div class="badges">
-        <label for="c-13-components-table-datatable-props" class="badge ok as-toggle">18 prop types</label>
+        <label for="c-13-components-table-datatable-props" class="badge ok as-toggle">22 prop types</label>
         
-        <label for="c-13-components-table-datatable-stories" class="badge ok as-toggle">6 stories · 5 incomplete</label>
+        <label for="c-13-components-table-datatable-stories" class="badge ok as-toggle">7 stories · 6 incomplete</label>
         <label for="c-13-components-table-datatable-docs" class="badge ok as-toggle">1 doc</label>
         
       </div>
@@ -4744,11 +4744,17 @@ a change of import.</div>
           <div class="note ok">
             <div class="row">
               <span class="ex-name">Prop types <small>(react-docgen-typescript)</small></span>
-              <span class="badge ok">18 prop types</span>
+              <span class="badge ok">22 prop types</span>
             </div>
             <pre><code>Component: ..\..\packages\ui-kit\src\table\index.ts::DataTable</code></pre>
             <pre><code>Props:</code></pre>
             <pre><code>/**
+ * Buttons at the start of the second toolbar row, shown while rows are
+ * ticked. Turns on checkbox selection when `rowSelection` isn&#39;t set.
+ */
+bulkActions?: DataTableBulkAction&lt;TData&gt;[]
+
+/**
  * Buttons at the right of the toolbar.
  */
 buttons?: ToolbarButton[] | (() =&gt; ToolbarButton[])
@@ -4781,7 +4787,7 @@ data: TData[]
 gridRef?: RefObject&lt;AgGridReact&lt;TData&gt; | null&gt;
 
 /**
- * Show the search box.
+ * Show the search box. Ignored when `tools.search` is on.
  */
 hasFilters?: boolean = true
 
@@ -4801,6 +4807,12 @@ icons?: DataTableIcons
 labels?: DataTableLabels
 
 /**
+ * Show the grid&#39;s loading overlay. Unlike `refresh.isLoading`, it adds no
+ * refresh button, so it doesn&#39;t force the toolbar on.
+ */
+loading?: boolean = false
+
+/**
  * A refresh button; it spins while `isFetching`.
  */
 refresh?: { onClick: (event: MouseEvent&lt;HTMLElement, MouseEvent&gt;) =&gt; void; isFetching?: boolean; isLoading?: boolean; } | undefined
@@ -4815,6 +4827,11 @@ renderIcon?: ((name: string, className?: string) =&gt; ReactNode)
  */
 rowActions?: ((args: { rowData: TData; rowIndex: number; }) =&gt; RowActionConfig | null)
 
+/**
+ * Buttons always shown at the start of the second toolbar row.
+ */
+secondaryButtons?: ToolbarButton[]
+
 tableSettings?: DataTableSettings&lt;TData&gt;
 
 /**
@@ -4823,6 +4840,12 @@ tableSettings?: DataTableSettings&lt;TData&gt;
 theme?: Theme = the kit theme, following the app&#39;s CSS variables
 
 title?: ReactNode
+
+/**
+ * Icon buttons on a second toolbar row: search, filter, columns and
+ * fullscreen. Each is off unless set.
+ */
+tools?: DataTableTools
 
 /**
  * Draw a line under the toolbar.
@@ -5043,6 +5066,95 @@ import { icons, toast } from '@adhamaa/ui-kit';</code></pre>
     tableSettings={{ getRowId: (p) =&gt; p.data.uuid, height: 360 }} /&gt;;</code></pre>
               <div class="snippet-warning">Incomplete snippet: `statuses` could not be resolved statically.</div>
             </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">List Page</span>
+                <span class="badge info">incomplete example</span>
+              </div>
+              
+              <div class="hint">The list-page layout: refresh, page links and the record count above the
+grid, then bulk actions and the tool icons under the divider. The grid
+grows with its rows.</div>
+              <pre><code>const ListPage = () =&gt; {
+    // An inline arrow on purpose: a new function each render must not close
+    // an open ⋮ menu.
+    const [renders, setRenders] = useState(0)
+
+    return (
+        &lt;PkgTable
+            data={Array.from({ length: 57 }, (_, i) =&gt; ({
+              uuid: `pkg-${i + 1}`,
+              package_no: `PKG-${String(i + 1).padStart(3, &#39;0&#39;)}`,
+              name: `Road upgrade section ${i + 1}`,
+              state: [&#39;Selangor&#39;, &#39;Johor&#39;, &#39;Perak&#39;, &#39;Pahang&#39;][i % 4],
+              contract_amount: 150000 + i * 23750.5,
+              progress_percentage: (i * 7) % 101,
+              length_km: 2 + (i % 9) * 1.5,
+              status: statuses[i % 4],
+            }))}
+            columns={[
+              { field: &#39;package_no&#39;, headerName: &#39;Package No.&#39; },
+              { field: &#39;name&#39;, headerName: &#39;Name&#39;, minWidth: 220 },
+              {
+                headerName: &#39;Contract&#39;,
+                children: [
+                  { field: &#39;state&#39;, headerName: &#39;State&#39; },
+                  {
+                    field: &#39;contract_amount&#39;,
+                    headerName: &#39;Amount&#39;,
+                    type: &#39;currency&#39;,
+                  },
+                ],
+              },
+              { field: &#39;status&#39;, headerName: &#39;Status&#39; },
+            ]}
+            refresh={{ onClick: () =&gt; toast(&#39;Refreshed&#39;) }}
+            hasFilters={false}
+            buttons={[
+              {
+                label: &#39;New package&#39;,
+                icon: &lt;icons.PlusIcon /&gt;,
+                onClick: () =&gt; toast(&#39;New package&#39;),
+              },
+            ]}
+            secondaryButtons={[{ label: &#39;Export&#39;, onClick: () =&gt; toast(&#39;Export&#39;) }]}
+            bulkActions={[
+              {
+                label: (count) =&gt; `Submit ${count}`,
+                onClick: (picked) =&gt; toast(`Submit ${picked.length}`),
+              },
+              {
+                label: (count) =&gt; `Delete ${count}`,
+                onClick: (picked) =&gt; toast(`Delete ${picked.length}`),
+                danger: true,
+              },
+            ]}
+            tools={{ search: true, filter: true, columns: true, fullscreen: true }}
+            tableSettings={{
+              getRowId: (p) =&gt; p.data.uuid,
+              paginationPosition: &#39;top&#39;,
+              paginationPageSize: 10,
+              autoHeight: true,
+              showRowNumbers: false,
+            }}
+            rowActions={({ rowData }) =&gt; ({
+              options: { type: &#39;tripleDot&#39; },
+              items: [
+                {
+                  label: `Open ${rowData.package_no}`,
+                  onClick: () =&gt; setRenders((count) =&gt; count + 1),
+                },
+                { label: &#39;Delete&#39;, danger: true },
+              ],
+            })}
+            labels={{
+              records: ({ first, last, total }) =&gt;
+                `Record ${first} to ${last} out of ${total} · renders ${renders}`,
+            }} /&gt;
+    );
+};</code></pre>
+              <div class="snippet-warning">Incomplete snippet: `statuses` could not be resolved statically.</div>
+            </div>
         </div>
     
         <div class="panel panel-docs">
@@ -5104,6 +5216,7 @@ type Pkg = { uuid: string; package_no: string; name: string; contract_amount: nu
 - `buttons` on the right. Each is `{ label, onClick, icon, variant, disabled }`, or `{ type: &#39;custom&#39;, component }` for your own.
 - `refresh`, a button that spins while `isFetching`, and `hasReport`, a print button.
 - `createRowBtn`, a button under the grid for adding a row.
+- `loading` shows the grid&#39;s loading overlay on its own. `refresh.isLoading` does too, but it also adds the refresh button, which turns the toolbar on.
 
 ### Number formatting
 
@@ -5115,9 +5228,41 @@ The formatting is exported from `@adhamaa/ui-kit/table` for use outside the grid
 
 &lt;Canvas of={Stories.AutoFormattedColumns} /&gt;
 
+### List-page toolbar
+
+The list pages lay the toolbar out in two rows: refresh, the page links and the record count on the first, with `buttons` on the right; then, under the divider, buttons on the left and tool icons on the right.
+
+&lt;Canvas of={Stories.ListPage} /&gt;
+
+```tsx
+&lt;DataTable
+  data={claims}
+  columns={columns}
+  refresh={{ onClick: refetch, isFetching }}
+  hasFilters={false}
+  buttons={[{ label: &#39;New claim&#39;, icon: &lt;PlusIcon /&gt;, onClick: create }]}
+  secondaryButtons={[{ label: &#39;Export&#39;, onClick: exportList }]}
+  bulkActions={[
+    { label: (count) =&gt; `Delete ${count}`, onClick: (rows) =&gt; remove(rows), danger: true },
+  ]}
+  tools={{ search: true, filter: true, columns: true, fullscreen: true }}
+  tableSettings={{ paginationPosition: &#39;top&#39;, autoHeight: true, getRowId: (p) =&gt; p.data.uuid }}
+/&gt;
+```
+
+- `tableSettings.paginationPosition: &#39;top&#39;` moves the page links and the record count to the start of the toolbar, after refresh. It works with server-side paging too.
+- `tools` adds icon buttons, each off unless set:
+  - `search`: an icon that opens into the search box, and closes again when it&#39;s left empty. It replaces the always-visible box, and searches the same way: AG Grid&#39;s quick filter on the client, `onSearchChange` on the server.
+  - `filter`: shows the row of column filters under the header. Hiding it clears the filters.
+  - `columns`: a menu of checkboxes to show and hide columns. A column inside a group is listed with its group (&quot;Contract › Amount&quot;).
+  - `fullscreen`: the table fills the window. Escape exits. It uses `position: fixed`, so inside an element with a CSS `transform`, `filter` or `contain` (an animated page wrapper, or the example frames on this page) it fills that element instead.
+- `secondaryButtons` are always shown at the start of the second row, in the grey `default` variant unless they set their own.
+- `bulkActions` appear after them while rows are ticked. `label` gets the number of ticked rows, and `onClick` gets the rows. Setting them turns on checkbox selection, with the header checkbox ticking the current page, unless you set `rowSelection` yourself.
+- `tableSettings.autoHeight` lets the grid grow with its rows instead of scrolling inside a fixed area, with no empty space under a short table.
+
 ### Row actions
 
-`rowActions` returns, for each row, the items and how to show them: `type: &#39;tripleDot&#39;` for a ⋮ menu, or `type: &#39;icon&#39;` for one icon button per action. They sit in a column pinned to the right.
+`rowActions` returns, for each row, the items and how to show them: `type: &#39;tripleDot&#39;` for a ⋮ menu, or `type: &#39;icon&#39;` for one icon button per action. They sit in a column pinned to the right. `rowActions` can be an inline arrow: a new function on each render doesn&#39;t close an open menu.
 
 &lt;Canvas of={Stories.IconActions} /&gt;
 
@@ -5149,7 +5294,7 @@ With `serverSide: true`, the table shows `data` as the current page and asks you
 
 ### Size
 
-By default the grid is capped at 62% of the viewport height (`tableContainerMaxHeight`). Set `height` for a fixed height, or turn off `pagination` to show every row.
+By default the grid is capped at 62% of the viewport height (`tableContainerMaxHeight`). Set `height` for a fixed height, `autoHeight` to let it grow with its rows, or turn off `pagination` to show every row.
 
 ### Anything else
 
@@ -5164,6 +5309,8 @@ By default the grid is capped at 62% of the viewport height (`tableContainerMaxH
 | Setting | Default | Description |
 | --- | --- | --- |
 | `pagination` | `true` | Split rows into pages |
+| `paginationPosition` | `&#39;bottom&#39;` | `&#39;top&#39;` puts the page links and record count in the toolbar |
+| `autoHeight` | `false` | The grid grows with its rows |
 | `paginationPageSize` | `20` | Rows a page |
 | `tableContainerMaxHeight` | `true` | Cap the grid at 62% of the viewport height |
 | `height` | — | Fixed grid height, any CSS length. Overrides the cap |
@@ -5183,11 +5330,17 @@ By default the grid is capped at 62% of the viewport height (`tableContainerMaxH
 
 The grid uses an AG Grid theme built from the kit&#39;s CSS variables, so it follows the app&#39;s theme and colour scheme. Use `createAgGridTheme()` for your own variant, or pass AG Grid&#39;s own `theme`. The tokens `tableHeader`, `tableHeaderForeground` and `tableRowHover` style the header and row hover.
 
-`classNames` adds classes to the toolbar&#39;s parts, and `className` to the wrapper.
+`classNames` adds classes to the toolbar&#39;s parts (`toolbar`, `toolbarEnd`, `title`, `search`, `searchAction`, `secondaryToolbar`, `tools`), and `className` to the wrapper.
+
+| CSS variable | Default | What it sets |
+| --- | --- | --- |
+| `--kit-table-divider-color` | `--ui-border` | The line under the toolbar |
+| `--kit-table-divider-width` | `1px` | Its thickness |
+| `--kit-table-fullscreen-z` | `40` | The z-index of the fullscreen table |
 
 ## Translation
 
-`labels` replaces the built-in text: `search`, `clearSearch`, `refresh`, `report`, `rowNumber`, `rowActions`, and `records`, a function that writes the record summary (&quot;Record 1 to 20 out of 57&quot; by default).
+`labels` replaces the built-in text: `search`, `clearSearch`, `refresh`, `report`, `rowNumber`, `rowActions`, `showFilters`, `hideFilters`, `columns`, `fullscreen`, `exitFullscreen`, and `records`, a function that writes the record summary (&quot;Record 1 to 20 out of 57&quot; by default).
 
 ## Accessibility
 

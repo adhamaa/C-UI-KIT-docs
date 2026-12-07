@@ -1,4 +1,4 @@
-# C-UI-KIT (@adhamaa/ui-kit) v0.11.1
+# C-UI-KIT (@adhamaa/ui-kit) v0.12.0
 
 > Shared, themeable React 19 UI kit for INFRACIVIC apps, built on ui-sdk (behaviour and accessibility) with the kit's own CSS. Install `@adhamaa/ui-kit` only; it brings ui-sdk, so never install `@ui-sdk/*`. `@adhamaa/ui-kit/table` (DataTable) also needs `ag-grid-community` and `ag-grid-react`; `@adhamaa/ui-kit/form` (react-hook-form fields) needs `react-hook-form`; `@adhamaa/ui-kit/notifications` (NotificationInbox) needs `@novu/react`. Load `@adhamaa/ui-kit/styles.css` once and wrap the app in `UIKitProvider`.
 
@@ -8365,6 +8365,7 @@ type Pkg = { uuid: string; package_no: string; name: string; contract_amount: nu
 - `buttons` on the right. Each is `{ label, onClick, icon, variant, disabled }`, or `{ type: 'custom', component }` for your own.
 - `refresh`, a button that spins while `isFetching`, and `hasReport`, a print button.
 - `createRowBtn`, a button under the grid for adding a row.
+- `loading` shows the grid's loading overlay on its own. `refresh.isLoading` does too, but it also adds the refresh button, which turns the toolbar on.
 
 ### Number formatting
 
@@ -8393,9 +8394,120 @@ const AutoFormattedColumns = () => <DataTable
     }} />;
 ```
 
+### List-page toolbar
+
+The list pages lay the toolbar out in two rows: refresh, the page links and the record count on the first, with `buttons` on the right; then, under the divider, buttons on the left and tool icons on the right.
+
+```tsx
+const ListPage = () => {
+    // An inline arrow on purpose: a new function each render must not close
+    // an open ⋮ menu.
+    const [renders, setRenders] = useState(0)
+
+    return (
+        <PkgTable
+            data={Array.from({ length: 57 }, (_, i) => ({
+              uuid: `pkg-${i + 1}`,
+              package_no: `PKG-${String(i + 1).padStart(3, '0')}`,
+              name: `Road upgrade section ${i + 1}`,
+              state: ['Selangor', 'Johor', 'Perak', 'Pahang'][i % 4],
+              contract_amount: 150000 + i * 23750.5,
+              progress_percentage: (i * 7) % 101,
+              length_km: 2 + (i % 9) * 1.5,
+              status: statuses[i % 4],
+            }))}
+            columns={[
+              { field: 'package_no', headerName: 'Package No.' },
+              { field: 'name', headerName: 'Name', minWidth: 220 },
+              {
+                headerName: 'Contract',
+                children: [
+                  { field: 'state', headerName: 'State' },
+                  {
+                    field: 'contract_amount',
+                    headerName: 'Amount',
+                    type: 'currency',
+                  },
+                ],
+              },
+              { field: 'status', headerName: 'Status' },
+            ]}
+            refresh={{ onClick: () => toast('Refreshed') }}
+            hasFilters={false}
+            buttons={[
+              {
+                label: 'New package',
+                icon: <icons.PlusIcon />,
+                onClick: () => toast('New package'),
+              },
+            ]}
+            secondaryButtons={[{ label: 'Export', onClick: () => toast('Export') }]}
+            bulkActions={[
+              {
+                label: (count) => `Submit ${count}`,
+                onClick: (picked) => toast(`Submit ${picked.length}`),
+              },
+              {
+                label: (count) => `Delete ${count}`,
+                onClick: (picked) => toast(`Delete ${picked.length}`),
+                danger: true,
+              },
+            ]}
+            tools={{ search: true, filter: true, columns: true, fullscreen: true }}
+            tableSettings={{
+              getRowId: (p) => p.data.uuid,
+              paginationPosition: 'top',
+              paginationPageSize: 10,
+              autoHeight: true,
+              showRowNumbers: false,
+            }}
+            rowActions={({ rowData }) => ({
+              options: { type: 'tripleDot' },
+              items: [
+                {
+                  label: `Open ${rowData.package_no}`,
+                  onClick: () => setRenders((count) => count + 1),
+                },
+                { label: 'Delete', danger: true },
+              ],
+            })}
+            labels={{
+              records: ({ first, last, total }) =>
+                `Record ${first} to ${last} out of ${total} · renders ${renders}`,
+            }} />
+    );
+};
+```
+
+```tsx
+<DataTable
+  data={claims}
+  columns={columns}
+  refresh={{ onClick: refetch, isFetching }}
+  hasFilters={false}
+  buttons={[{ label: 'New claim', icon: <PlusIcon />, onClick: create }]}
+  secondaryButtons={[{ label: 'Export', onClick: exportList }]}
+  bulkActions={[
+    { label: (count) => `Delete ${count}`, onClick: (rows) => remove(rows), danger: true },
+  ]}
+  tools={{ search: true, filter: true, columns: true, fullscreen: true }}
+  tableSettings={{ paginationPosition: 'top', autoHeight: true, getRowId: (p) => p.data.uuid }}
+/>
+```
+
+- `tableSettings.paginationPosition: 'top'` moves the page links and the record count to the start of the toolbar, after refresh. It works with server-side paging too.
+- `tools` adds icon buttons, each off unless set:
+  - `search`: an icon that opens into the search box, and closes again when it's left empty. It replaces the always-visible box, and searches the same way: AG Grid's quick filter on the client, `onSearchChange` on the server.
+  - `filter`: shows the row of column filters under the header. Hiding it clears the filters.
+  - `columns`: a menu of checkboxes to show and hide columns. A column inside a group is listed with its group ("Contract › Amount").
+  - `fullscreen`: the table fills the window. Escape exits. It uses `position: fixed`, so inside an element with a CSS `transform`, `filter` or `contain` (an animated page wrapper, or the example frames on this page) it fills that element instead.
+- `secondaryButtons` are always shown at the start of the second row, in the grey `default` variant unless they set their own.
+- `bulkActions` appear after them while rows are ticked. `label` gets the number of ticked rows, and `onClick` gets the rows. Setting them turns on checkbox selection, with the header checkbox ticking the current page, unless you set `rowSelection` yourself.
+- `tableSettings.autoHeight` lets the grid grow with its rows instead of scrolling inside a fixed area, with no empty space under a short table.
+
 ### Row actions
 
-`rowActions` returns, for each row, the items and how to show them: `type: 'tripleDot'` for a ⋮ menu, or `type: 'icon'` for one icon button per action. They sit in a column pinned to the right.
+`rowActions` returns, for each row, the items and how to show them: `type: 'tripleDot'` for a ⋮ menu, or `type: 'icon'` for one icon button per action. They sit in a column pinned to the right. `rowActions` can be an inline arrow: a new function on each render doesn't close an open menu.
 
 ```tsx
 const IconActions = () => <DataTable
@@ -8497,7 +8609,7 @@ const SelectionAndTotals = () => <DataTable
 
 ### Size
 
-By default the grid is capped at 62% of the viewport height (`tableContainerMaxHeight`). Set `height` for a fixed height, or turn off `pagination` to show every row.
+By default the grid is capped at 62% of the viewport height (`tableContainerMaxHeight`). Set `height` for a fixed height, `autoHeight` to let it grow with its rows, or turn off `pagination` to show every row.
 
 ### Anything else
 
@@ -8515,7 +8627,11 @@ By default the grid is capped at 62% of the viewport height (`tableContainerMaxH
 | `buttons` | `ToolbarButton[] \| (() => ToolbarButton[])` |  | Buttons at the right of the toolbar. |
 | `refresh` | `{ onClick: (event: MouseEvent<HTMLElement, MouseEvent>) => void; isFetching?: boolean; isLoading?: boolean; } \| undefined` |  | A refresh button; it spins while `isFetching`. |
 | `hasReport` | `{ onClick: (event: MouseEvent<HTMLElement, MouseEvent>) => void; }` |  | A report/print button. |
-| `hasFilters` | `boolean` | `true` | Show the search box. |
+| `loading` | `boolean` | `false` | Show the grid's loading overlay. Unlike `refresh.isLoading`, it adds no refresh button, so it doesn't force the toolbar on. |
+| `hasFilters` | `boolean` | `true` | Show the search box. Ignored when `tools.search` is on. |
+| `tools` | `DataTableTools` |  | Icon buttons on a second toolbar row: search, filter, columns and fullscreen. Each is off unless set. |
+| `secondaryButtons` | `ToolbarButton[]` |  | Buttons always shown at the start of the second toolbar row. |
+| `bulkActions` | `DataTableBulkAction<TData>[]` |  | Buttons at the start of the second toolbar row, shown while rows are ticked. Turns on checkbox selection when `rowSelection` isn't set. |
 | `withDivider` | `boolean` | `true` | Draw a line under the toolbar. |
 | `createRowBtn` | `{ label: string; onClick: () => void; leftSection?: ReactNode; className?: string; } \| null` |  | A button under the grid, for adding a row. |
 | `tableSettings` | `DataTableSettings<TData>` |  |  |
@@ -8531,6 +8647,8 @@ By default the grid is capped at 62% of the viewport height (`tableContainerMaxH
 | Setting | Default | Description |
 | --- | --- | --- |
 | `pagination` | `true` | Split rows into pages |
+| `paginationPosition` | `'bottom'` | `'top'` puts the page links and record count in the toolbar |
+| `autoHeight` | `false` | The grid grows with its rows |
 | `paginationPageSize` | `20` | Rows a page |
 | `tableContainerMaxHeight` | `true` | Cap the grid at 62% of the viewport height |
 | `height` | — | Fixed grid height, any CSS length. Overrides the cap |
@@ -8550,11 +8668,17 @@ By default the grid is capped at 62% of the viewport height (`tableContainerMaxH
 
 The grid uses an AG Grid theme built from the kit's CSS variables, so it follows the app's theme and colour scheme. Use `createAgGridTheme()` for your own variant, or pass AG Grid's own `theme`. The tokens `tableHeader`, `tableHeaderForeground` and `tableRowHover` style the header and row hover.
 
-`classNames` adds classes to the toolbar's parts, and `className` to the wrapper.
+`classNames` adds classes to the toolbar's parts (`toolbar`, `toolbarEnd`, `title`, `search`, `searchAction`, `secondaryToolbar`, `tools`), and `className` to the wrapper.
+
+| CSS variable | Default | What it sets |
+| --- | --- | --- |
+| `--kit-table-divider-color` | `--ui-border` | The line under the toolbar |
+| `--kit-table-divider-width` | `1px` | Its thickness |
+| `--kit-table-fullscreen-z` | `40` | The z-index of the fullscreen table |
 
 ## Translation
 
-`labels` replaces the built-in text: `search`, `clearSearch`, `refresh`, `report`, `rowNumber`, `rowActions`, and `records`, a function that writes the record summary ("Record 1 to 20 out of 57" by default).
+`labels` replaces the built-in text: `search`, `clearSearch`, `refresh`, `report`, `rowNumber`, `rowActions`, `showFilters`, `hideFilters`, `columns`, `fullscreen`, `exitFullscreen`, and `records`, a function that writes the record summary ("Record 1 to 20 out of 57" by default).
 
 ## Accessibility
 
