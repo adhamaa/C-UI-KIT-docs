@@ -32,6 +32,8 @@ const { setting, colorScheme, setColorScheme, toggleColorScheme } = useColorSche
 
 The choice is saved in localStorage unless `UIKitProvider` has `persistColorScheme={false}`. Switching sets `color-scheme`, a `data-theme` attribute and a `dark` class on `<html>`, so app CSS and Tailwind's `dark:` variant follow it too.
 
+Outside React, like in an inline script that runs before the page paints, `applyColorScheme(setting, root?)` sets the same three things on `<html>` (or `root`) without saving the choice.
+
 ## Props
 
 Takes the **IconButton** props except `onClick` and `children`.

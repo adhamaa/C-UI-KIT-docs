@@ -75,7 +75,8 @@ Paste this into your app's `AGENTS.md` or `CLAUDE.md`, so the assistant uses the
 - Build UI with `@adhamaa/ui-kit` (C-UI-KIT). Look up components and props with the
   `c-ui-kit` MCP server, or https://adhamaa.github.io/C-UI-KIT-docs/llms.txt.
 - Import components from `@adhamaa/ui-kit`, the DataTable from `@adhamaa/ui-kit/table`,
-  and react-hook-form fields (`RHF*`, `FormFields`, `FormDialog`) from `@adhamaa/ui-kit/form`.
+  react-hook-form fields (`RHF*`, `FormFields`, `FormDialog`) from `@adhamaa/ui-kit/form`,
+  and the notification bell (`NotificationInbox`) from `@adhamaa/ui-kit/notifications`.
 - Never install or import `@ui-sdk/*`: the kit brings it.
 - Style with the theme tokens (`var(--ui-primary)`, `tokenVar('border')`…), not hard-coded colours.
 ```

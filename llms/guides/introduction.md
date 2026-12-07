@@ -7,7 +7,8 @@
 - **DataTable**, built on AG Grid Community, with a toolbar, row actions, number formatting and client or server pagination.
 - **Overlays:** `Dialog`, `ConfirmDialog`, `modals.open()`, `ActionMenu` (flat, or grouped under headings with descriptions), `Popover`, `toast()`.
 - **Display:** `Badge`, `Card`, `Breadcrumb`, `EmptyState`, `Timeline`, `ImagePreviewer`, `Pagination`, `Loader`, `Avatar`, `Skeleton`, `LoadingOverlay`.
-- **Navigation and disclosure:** `Tabs`, `Accordion`, `Tooltip`, `ScrollArea`.
+- **Layout and navigation:** `AppShell` (header, collapsible sidebar, main and footer), `Tabs`, `Accordion`, `Tooltip`, `ScrollArea`.
+- **Notifications:** `NotificationInbox`, the shared Novu bell and inbox, from `@adhamaa/ui-kit/notifications`.
 
 The behaviour (keyboard handling, focus, ARIA) comes from [ui-sdk](https://www.npmjs.com/package/@ui-sdk/react). The kit adds a consistent look and simple, prop-based APIs on top.
 
@@ -28,6 +29,7 @@ Every colour, radius and font comes from CSS variables. Each app applies its own
 - React 19 or newer (a ui-sdk requirement).
 - `react-hook-form` 7.50 or newer, only for `@adhamaa/ui-kit/form`.
 - `ag-grid-community` and `ag-grid-react` 35 or 36, only for `@adhamaa/ui-kit/table`.
+- `@novu/react` 3.21 or newer, only for `@adhamaa/ui-kit/notifications`.
 - Any framework: Next.js (App or Pages router), Vite or anything else. Every component is a client component.
 
 Web page: https://adhamaa.github.io/C-UI-KIT-docs/?path=/docs/introduction--docs

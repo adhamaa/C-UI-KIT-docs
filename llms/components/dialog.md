@@ -162,7 +162,7 @@ const ConfirmAction = () => {
 
 ### Open from anywhere
 
-`modals.open()` and `modals.confirm()` open a dialog from any event handler, with no state or JSX of your own. They need `UIKitProvider` with `withModals` (on by default).
+`modals.open()` and `modals.confirm()` open a dialog from any event handler, with no state or JSX of your own. They need `UIKitProvider` with `withModals` (on by default). If you turn that off, render `<ModalRoot />` yourself where the dialogs should mount.
 
 ```tsx
 const Imperative = () => (

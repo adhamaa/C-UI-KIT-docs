@@ -110,4 +110,19 @@ const RHFRating = createRHFField(Rating, ({ field }) => ({
 
 The component receives `name`, `ref`, `error` (the message) and `withAsterisk` automatically.
 
+When `createRHFField`'s mapping isn't enough, write the field with `useFieldController`. It's react-hook-form's `useController` plus the kit's error handling: `error` is the message to show, or `false`.
+
+```tsx
+import { useFieldController } from '@adhamaa/ui-kit/form'
+
+function RHFRating({ name, control, rules, label }) {
+  const { field, error } = useFieldController({ name, control, rules })
+  return <Rating label={label} value={field.value ?? 0} onChange={field.onChange} onBlur={field.onBlur} error={error} />
+}
+```
+
+`normalizeError(error, fallback?)` turns a react-hook-form `FieldError` into that message, and `useFieldDefaults()` reads the `requiredMessage` set by `RHFFieldDefaults`.
+
+To give your own control the kit's label, description, error and asterisk, wrap it in `FieldShell` from `@adhamaa/ui-kit`. Every kit field renders through it, so ids and ARIA attributes are wired the same way.
+
 Web page: https://adhamaa.github.io/C-UI-KIT-docs/?path=/docs/forms-with-react-hook-form--docs

@@ -1,6 +1,6 @@
-# C-UI-KIT (@adhamaa/ui-kit) v0.9.2
+# C-UI-KIT (@adhamaa/ui-kit) v0.11.0
 
-> Shared, themeable React 19 UI kit for INFRACIVIC apps, built on ui-sdk (behaviour and accessibility) with the kit's own CSS. Install `@adhamaa/ui-kit` only; it brings ui-sdk, so never install `@ui-sdk/*`. `@adhamaa/ui-kit/table` (DataTable) also needs `ag-grid-community` and `ag-grid-react`; `@adhamaa/ui-kit/form` (react-hook-form fields) needs `react-hook-form`. Load `@adhamaa/ui-kit/styles.css` once and wrap the app in `UIKitProvider`.
+> Shared, themeable React 19 UI kit for INFRACIVIC apps, built on ui-sdk (behaviour and accessibility) with the kit's own CSS. Install `@adhamaa/ui-kit` only; it brings ui-sdk, so never install `@ui-sdk/*`. `@adhamaa/ui-kit/table` (DataTable) also needs `ag-grid-community` and `ag-grid-react`; `@adhamaa/ui-kit/form` (react-hook-form fields) needs `react-hook-form`; `@adhamaa/ui-kit/notifications` (NotificationInbox) needs `@novu/react`. Load `@adhamaa/ui-kit/styles.css` once and wrap the app in `UIKitProvider`.
 
 # INFRACIVIC UI Kit
 
@@ -11,7 +11,8 @@
 - **DataTable**, built on AG Grid Community, with a toolbar, row actions, number formatting and client or server pagination.
 - **Overlays:** `Dialog`, `ConfirmDialog`, `modals.open()`, `ActionMenu` (flat, or grouped under headings with descriptions), `Popover`, `toast()`.
 - **Display:** `Badge`, `Card`, `Breadcrumb`, `EmptyState`, `Timeline`, `ImagePreviewer`, `Pagination`, `Loader`, `Avatar`, `Skeleton`, `LoadingOverlay`.
-- **Navigation and disclosure:** `Tabs`, `Accordion`, `Tooltip`, `ScrollArea`.
+- **Layout and navigation:** `AppShell` (header, collapsible sidebar, main and footer), `Tabs`, `Accordion`, `Tooltip`, `ScrollArea`.
+- **Notifications:** `NotificationInbox`, the shared Novu bell and inbox, from `@adhamaa/ui-kit/notifications`.
 
 The behaviour (keyboard handling, focus, ARIA) comes from [ui-sdk](https://www.npmjs.com/package/@ui-sdk/react). The kit adds a consistent look and simple, prop-based APIs on top.
 
@@ -32,6 +33,7 @@ Every colour, radius and font comes from CSS variables. Each app applies its own
 - React 19 or newer (a ui-sdk requirement).
 - `react-hook-form` 7.50 or newer, only for `@adhamaa/ui-kit/form`.
 - `ag-grid-community` and `ag-grid-react` 35 or 36, only for `@adhamaa/ui-kit/table`.
+- `@novu/react` 3.21 or newer, only for `@adhamaa/ui-kit/notifications`.
 - Any framework: Next.js (App or Pages router), Vite or anything else. Every component is a client component.
 
 Web page: https://adhamaa.github.io/C-UI-KIT-docs/?path=/docs/introduction--docs
@@ -68,14 +70,15 @@ yarn add @adhamaa/ui-kit
 
 That's all most apps need. ui-sdk comes with the kit, so don't install `@ui-sdk/*` yourself: a second copy would split its React context. Requires React 19 or newer.
 
-### Optional: tables and react-hook-form
+### Optional: tables, react-hook-form and notifications
 
-Two parts of the kit live in their own entry points and need a library the kit doesn't install for you. Add one only if your app imports that entry point:
+Three parts of the kit live in their own entry points and need a library the kit doesn't install for you. Add one only if your app imports that entry point:
 
 | If you import | Install |
 | --- | --- |
 | `@adhamaa/ui-kit/table` (`DataTable`) | `yarn add ag-grid-community ag-grid-react` (35 or 36) |
 | `@adhamaa/ui-kit/form` (`RHF*` fields, `FormFields`, `FormDialog`) | `yarn add react-hook-form` (7.50 or newer) |
+| `@adhamaa/ui-kit/notifications` (`NotificationInbox`) | `yarn add @novu/react` (3.21 or newer) |
 
 If you import one of these without its library, the build fails with a "module not found" error naming the package to add.
 
@@ -120,13 +123,14 @@ import { DataTable } from '@adhamaa/ui-kit/table'
 import { RHFTextInput } from '@adhamaa/ui-kit/form'
 ```
 
-The package has three entry points, so an app that never uses tables or react-hook-form doesn't load them:
+The package has four entry points, so an app that never uses tables, react-hook-form or notifications doesn't load them:
 
 | Import from | Contains | Needs |
 | --- | --- | --- |
 | `…/ui-kit` | Theme, fields, overlays, display | (ui-sdk is included) |
 | `…/ui-kit/form` | `RHF*` fields, `FormFields`, `FormDialog` | react-hook-form |
 | `…/ui-kit/table` | `DataTable`, AG Grid theme, cell editors | AG Grid |
+| `…/ui-kit/notifications` | `NotificationInbox` | `@novu/react` |
 
 Web page: https://adhamaa.github.io/C-UI-KIT-docs/?path=/docs/getting-started--docs
 
@@ -237,6 +241,8 @@ import { createAgGridTheme } from '@adhamaa/ui-kit/table'
 const gridTheme = createAgGridTheme({ rowVerticalPaddingScale: 0.8 })
 <AgGridReact theme={gridTheme} … />
 ```
+
+With no changes, `getDefaultAgGridTheme()` returns the table's own theme, created once and shared.
 
 ## Override one component
 
@@ -363,6 +369,21 @@ const RHFRating = createRHFField(Rating, ({ field }) => ({
 ```
 
 The component receives `name`, `ref`, `error` (the message) and `withAsterisk` automatically.
+
+When `createRHFField`'s mapping isn't enough, write the field with `useFieldController`. It's react-hook-form's `useController` plus the kit's error handling: `error` is the message to show, or `false`.
+
+```tsx
+import { useFieldController } from '@adhamaa/ui-kit/form'
+
+function RHFRating({ name, control, rules, label }) {
+  const { field, error } = useFieldController({ name, control, rules })
+  return <Rating label={label} value={field.value ?? 0} onChange={field.onChange} onBlur={field.onBlur} error={error} />
+}
+```
+
+`normalizeError(error, fallback?)` turns a react-hook-form `FieldError` into that message, and `useFieldDefaults()` reads the `requiredMessage` set by `RHFFieldDefaults`.
+
+To give your own control the kit's label, description, error and asterisk, wrap it in `FieldShell` from `@adhamaa/ui-kit`. Every kit field renders through it, so ids and ARIA attributes are wired the same way.
 
 Web page: https://adhamaa.github.io/C-UI-KIT-docs/?path=/docs/forms-with-react-hook-form--docs
 
@@ -504,7 +525,8 @@ Paste this into your app's `AGENTS.md` or `CLAUDE.md`, so the assistant uses the
 - Build UI with `@adhamaa/ui-kit` (C-UI-KIT). Look up components and props with the
   `c-ui-kit` MCP server, or https://adhamaa.github.io/C-UI-KIT-docs/llms.txt.
 - Import components from `@adhamaa/ui-kit`, the DataTable from `@adhamaa/ui-kit/table`,
-  and react-hook-form fields (`RHF*`, `FormFields`, `FormDialog`) from `@adhamaa/ui-kit/form`.
+  react-hook-form fields (`RHF*`, `FormFields`, `FormDialog`) from `@adhamaa/ui-kit/form`,
+  and the notification bell (`NotificationInbox`) from `@adhamaa/ui-kit/notifications`.
 - Never install or import `@ui-sdk/*`: the kit brings it.
 - Style with the theme tokens (`var(--ui-primary)`, `tokenVar('border')`…), not hard-coded colours.
 ```
@@ -573,6 +595,147 @@ See the props of `UIKitProvider` on the docs page or in its TypeScript types.
 - **Toast** and **Dialog** (`modals`): what the provider hosts.
 
 Web page: https://adhamaa.github.io/C-UI-KIT-docs/?path=/docs/components-theming-uikitprovider--docs
+
+---
+
+# NotificationInbox
+
+The notification bell and inbox every app uses. It shows the signed-in user's notifications from every app in their tenant, sent through the shared Novu workflow by `@adhamaa/notify`, and follows the kit theme and colour scheme.
+
+```tsx
+import { NotificationInbox } from '@adhamaa/ui-kit/notifications'
+```
+
+There is no live example on this page: the inbox needs a Novu environment and a signed-in subscriber.
+
+## Install
+
+The inbox lives in its own entry point, `@adhamaa/ui-kit/notifications`, and needs Novu's React package. Install it only in apps that show the bell:
+
+```bash
+yarn add @novu/react
+```
+
+Version 3.21 or newer. Without it, importing the entry point fails with a "module not found" error naming `@novu/react`.
+
+## Usage
+
+The browser never sees the Novu secret. The app's own server route reads the session, signs the subscriber and tenant with `@adhamaa/notify`, and returns them. The bell fetches that route and passes the result on:
+
+```ts
+// app/api/notifications/subscriber/route.ts
+import { notificationContext, signContext, signSubscriber } from '@adhamaa/notify'
+import { NextResponse } from 'next/server'
+import { auth } from '@/auth'
+
+export async function GET() {
+  const session = await auth()
+  const subscriberId = session?.user?.user_id // Keycloak preferred_username
+  const tenant = session?.user?.tenantUuid
+  if (!subscriberId || !tenant) {
+    return NextResponse.json({ message: 'Not signed in' }, { status: 401 })
+  }
+
+  const secret = process.env.NOVU_SECRET_KEY
+  return NextResponse.json(
+    secret
+      ? {
+          subscriberId,
+          tenant,
+          subscriberHash: signSubscriber(subscriberId, secret),
+          contextHash: signContext(notificationContext(tenant), secret),
+        }
+      : { subscriberId, tenant },
+    { headers: { 'Cache-Control': 'private, no-store' } },
+  )
+}
+```
+
+```tsx
+'use client'
+import { NotificationInbox } from '@adhamaa/ui-kit/notifications'
+import { useQuery } from '@tanstack/react-query'
+import { useRouter } from 'next/navigation'
+
+export function NotificationBell() {
+  const router = useRouter()
+  const { data: subscriber } = useQuery({
+    queryKey: ['notification-subscriber'],
+    queryFn: () =>
+      fetch('/api/notifications/subscriber', { cache: 'no-store' }).then((r) =>
+        r.ok ? r.json() : null,
+      ),
+    staleTime: Infinity,
+  })
+
+  if (!subscriber) return null
+
+  return (
+    <NotificationInbox
+      applicationIdentifier={process.env.NEXT_PUBLIC_NOVU_APP_ID!}
+      subscriberId={subscriber.subscriberId}
+      tenant={subscriber.tenant}
+      subscriberHash={subscriber.subscriberHash}
+      contextHash={subscriber.contextHash}
+      backendUrl={process.env.NEXT_PUBLIC_NOVU_API_URL}
+      socketUrl={process.env.NEXT_PUBLIC_NOVU_WS_URL}
+      apps={[
+        { key: 'civion', label: 'Subcon Claim' },
+        { key: 'civision', label: 'Main Claim' },
+      ]}
+      onNavigate={(path) => router.push(path)}
+    />
+  )
+}
+```
+
+## How it works
+
+- **Tenant:** the inbox sends `{ tenant }` as its Novu context, and Novu shows only notifications triggered with exactly the same context. `@adhamaa/notify` triggers with that context, so a user who belongs to two tenants sees only the current one's.
+- **HMAC:** pass `subscriberHash` and `contextHash` once HMAC is on in the Novu environment. Without them, a Novu environment with HMAC on rejects the inbox.
+- **Tabs:** with `apps`, the inbox shows an "All" tab, then one tab per app that keeps notifications whose `payload.app` equals the app's `key`. Leave `apps` out for a single list. Rename the first tab with `allTabLabel`.
+- **Links:** a notification's `redirect_url` is handed to `onNavigate`. Use the router for paths inside the app, and `window.location.assign` for links to another app.
+- **Region:** Novu Cloud US is the default. Set `backendUrl` and `socketUrl` for another region or a self-hosted Novu.
+
+## Props
+
+See the props of `NotificationInbox` on the docs page or in its TypeScript types.
+
+## Styling
+
+The inbox maps Novu's colour variables onto the kit's CSS variables (`--ui-background`, `--ui-primary`, `--ui-radius`…), so it follows `defineTheme()` and dark mode with nothing extra. The mapping is exported as `kitInboxVariables`.
+
+To change one thing, pass Novu `appearance`. It's merged over the kit theme, and its `variables` over `kitInboxVariables`:
+
+```tsx
+<NotificationInbox {...props} appearance={{ variables: { colorPrimary: '#b58b2c' } }} />
+```
+
+`localization` takes Novu's text overrides, to translate the inbox:
+
+```tsx
+<NotificationInbox {...props} allTabLabel="Semua" localization={{ 'inbox.filters.labels.default': 'Peti masuk' }} />
+```
+
+### Helpers
+
+| Export | What it is |
+| --- | --- |
+| `kitInboxVariables` | Novu `appearance.variables` pointing at the kit's CSS variables |
+| `inboxTabs(apps, allTabLabel?)` | The Novu `tabs` the inbox builds from `apps`, for apps that render Novu's `Inbox` themselves |
+| `NotificationApp` | The type of one `apps` entry: `{ key, label }` |
+
+## Accessibility
+
+Built on Novu's [Inbox](https://docs.novu.co/platform/inbox/overview). The bell is a button with an unread count, and the inbox opens as a popover you can move through and close from the keyboard.
+
+## Related
+
+- **@adhamaa/notify** (in the C-UI-KIT repository): sends the notifications, and signs the subscriber and context on the server.
+- **AppShell**: put the bell in `AppShell.Header`.
+- **Toast**: for short messages about something the user just did, not for notifications that need to stay.
+
+Web page: https://adhamaa.github.io/C-UI-KIT-docs/?path=/docs/components-notifications-notificationinbox--docs
 
 ---
 
@@ -3812,6 +3975,8 @@ data={[{ value: 'draft', label: 'Draft' }, { value: 'archived', label: 'Archived
 data={[{ group: 'Pavement', items: ['Flexible', 'Rigid'] }]}
 ```
 
+The types are exported: `SelectData` for the whole array, `SelectOption` for `{ value, label, disabled? }` and `SelectOptionGroup` for `{ group, items }`. `MultiSelect` and `Autocomplete` take the same `data`.
+
 ```tsx
 const OptionObjects = () => <Select
     label="Status"
@@ -5037,7 +5202,7 @@ const ConfirmAction = () => {
 
 ### Open from anywhere
 
-`modals.open()` and `modals.confirm()` open a dialog from any event handler, with no state or JSX of your own. They need `UIKitProvider` with `withModals` (on by default).
+`modals.open()` and `modals.confirm()` open a dialog from any event handler, with no state or JSX of your own. They need `UIKitProvider` with `withModals` (on by default). If you turn that off, render `<ModalRoot />` yourself where the dialogs should mount.
 
 ```tsx
 const Imperative = () => (
@@ -5422,7 +5587,7 @@ const WithAction = () => (
 
 ### Duration and dismissing
 
-Toasts close after 4 seconds. Set `duration` in ms, or `Infinity` to keep one until it's dismissed. `toast.dismiss(id)` closes one, and `toast.dismiss()` closes them all. `onDismiss` runs when it closes.
+Toasts close after 4 seconds, or when the › chevron is clicked. Set `duration` in ms, or `Infinity` to keep one until it's dismissed. `toast.dismiss(id)` closes one, and `toast.dismiss()` closes them all. `onDismiss` runs when it closes.
 
 ```tsx
 const Persistent = () => (
@@ -5462,23 +5627,25 @@ Also `toast.success`, `toast.error`, `toast.warning`, `toast.info`, `toast.loadi
 
 ### Toaster
 
-Render it yourself only if you set `withToaster={false}` on `UIKitProvider`, for example to change where toasts appear.
+Toasts appear at the top right. Before 0.11 they appeared at the bottom right: to keep that, set `withToaster={false}` on `UIKitProvider` and render `<Toaster side="bottom" />`. Each one shows a small label for its kind ("Success", "Error", "Warning", "Info", "Loading") above the message; plain `toast()` shows the message alone. Render `Toaster` yourself only if you set `withToaster={false}` on `UIKitProvider`, for example to move toasts with `side` and `align`, or to translate the labels with `labels={{ success: 'Berjaya' }}`.
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `side` | `'top' \| 'bottom'` | `bottom` |  |
+| `side` | `'top' \| 'bottom'` | `top` |  |
 | `align` | `'end' \| 'center' \| 'start'` | `end` |  |
 | `maxVisible` | `number` | `3` |  |
+| `labels` | `Partial<Record<ToastKind, ReactNode>>` |  | The small label above each message, per kind. Pass your own to translate them. A kind with no label shows the message alone. |
 
 ## Styling
 
 | Selector | Part |
 | --- | --- |
 | `.kit-toaster` | The stack of toasts |
-| `.kit-toast` | One toast |
-| `.kit-toast__icon` | The icon (`[data-type]` is the kind: `success`, `error`…) |
-| `.kit-toast__title`, `.kit-toast__description` | The text |
-| `.kit-toast__close` | The close button |
+| `.kit-toast` | One toast (`[data-type]` is the kind: `success`, `error`…). Set `--kit-toast-accent` to change the colour of its icon, label and edge gradient |
+| `.kit-toast__icon` | The round icon |
+| `.kit-toast__label` | The small label for the kind |
+| `.kit-toast__title`, `.kit-toast__description` | The message and the optional smaller line |
+| `.kit-toast__close` | The › chevron that dismisses it |
 
 ## Accessibility
 
@@ -6614,7 +6781,7 @@ const Playground = () => <ImagePreviewer
 
 ### Gallery
 
-`label` and `meta` caption the thumbnail, like the file name and upload date. `fileSize` (bytes) shows in the viewer's header. The thumbnail fills its container's width by default and is 160px tall: set `width` and `height` to change it.
+`label` and `meta` caption the thumbnail, like the file name and upload date. `fileSize` (bytes) shows in the viewer's header, formatted by `formatBytes()` (`1536` → `1.5 KB`), which is exported for file lists of your own. The thumbnail fills its container's width by default and is 160px tall: set `width` and `height` to change it.
 
 ```tsx
 const Gallery = () => (
@@ -8075,6 +8242,8 @@ const { setting, colorScheme, setColorScheme, toggleColorScheme } = useColorSche
 
 The choice is saved in localStorage unless `UIKitProvider` has `persistColorScheme={false}`. Switching sets `color-scheme`, a `data-theme` attribute and a `dark` class on `<html>`, so app CSS and Tailwind's `dark:` variant follow it too.
 
+Outside React, like in an inline script that runs before the page paints, `applyColorScheme(setting, root?)` sets the same three things on `<html>` (or `root`) without saving the choice.
+
 ## Props
 
 Takes the **IconButton** props except `onClick` and `children`.
@@ -8202,6 +8371,8 @@ type Pkg = { uuid: string; package_no: string; name: string; contract_amount: nu
 Set `type` on a column to format it: `currency` (Malaysian ringgit by default), `percentage` or `number`. Set `numberFormatting` in `tableSettings` to change the locale or currency.
 
 With `tableSettings.autoFormatColumns`, columns named like amounts, percentages or counts are formatted without a `type`, as SWIFTO did.
+
+The formatting is exported from `@adhamaa/ui-kit/table` for use outside the grid, like a totals card: `formatQuantity(value, kind, numberFormatting?)` formats one value as `'currency'`, `'percentage'` or `'number'`, and `parseNumber(value)` reads `"RM 1,200.50"` as `1200.5` (or `null`). `quantitativeColumnTypes()`, `detectKind()` and `autoTypeColumns()` are the column types and name guessing the table uses.
 
 ```tsx
 const AutoFormattedColumns = () => <DataTable

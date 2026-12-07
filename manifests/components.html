@@ -620,13 +620,13 @@
 <header>
   <div class="wrap">
     <h1>Manifest Debugger</h1>
-    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><a class="filter-pill err" data-k="errors" href="#filter-errors">1/44 API error</a><a class="filter-pill info" data-k="infos" href="#filter-infos">3/44 infos</a><span class="filter-pill ok" aria-disabled="true">195 stories ok</span><a class="filter-pill info" data-k="story-warnings" href="#filter-story-warnings">14/195 incomplete snippets</a><a class="filter-pill ok" data-k="docs" href="#filter-docs">51 docs ok</a></div>
+    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><a class="filter-pill err" data-k="errors" href="#filter-errors">1/44 API error</a><a class="filter-pill info" data-k="infos" href="#filter-infos">3/44 infos</a><span class="filter-pill ok" aria-disabled="true">195 stories ok</span><a class="filter-pill info" data-k="story-warnings" href="#filter-story-warnings">14/195 incomplete snippets</a><a class="filter-pill ok" data-k="docs" href="#filter-docs">52 docs ok</a></div>
   </div>
 </header>
 <main>
   <div class="wrap">
     <div class="note ok" style="margin-bottom: 16px;">
-              Using <code>react-docgen-typescript</code>. Generation took <strong>4.7s</strong>.
+              Using <code>react-docgen-typescript</code>. Generation took <strong>5.6s</strong>.
             </div>
     <h2 class="section-title">Components</h2>
     <div class="grid" role="list">
@@ -4672,6 +4672,8 @@ const { setting, colorScheme, setColorScheme, toggleColorScheme } = useColorSche
 
 The choice is saved in localStorage unless `UIKitProvider` has `persistColorScheme={false}`. Switching sets `color-scheme`, a `data-theme` attribute and a `dark` class on `&lt;html&gt;`, so app CSS and Tailwind&#39;s `dark:` variant follow it too.
 
+Outside React, like in an inline script that runs before the page paints, `applyColorScheme(setting, root?)` sets the same three things on `&lt;html&gt;` (or `root`) without saving the choice.
+
 ## Props
 
 Takes the **IconButton** props except `onClick` and `children`.
@@ -5108,6 +5110,8 @@ type Pkg = { uuid: string; package_no: string; name: string; contract_amount: nu
 Set `type` on a column to format it: `currency` (Malaysian ringgit by default), `percentage` or `number`. Set `numberFormatting` in `tableSettings` to change the locale or currency.
 
 With `tableSettings.autoFormatColumns`, columns named like amounts, percentages or counts are formatted without a `type`, as SWIFTO did.
+
+The formatting is exported from `@adhamaa/ui-kit/table` for use outside the grid, like a totals card: `formatQuantity(value, kind, numberFormatting?)` formats one value as `&#39;currency&#39;`, `&#39;percentage&#39;` or `&#39;number&#39;`, and `parseNumber(value)` reads `&quot;RM 1,200.50&quot;` as `1200.5` (or `null`). `quantitativeColumnTypes()`, `detectKind()` and `autoTypeColumns()` are the column types and name guessing the table uses.
 
 &lt;Canvas of={Stories.AutoFormattedColumns} /&gt;
 
@@ -6027,7 +6031,7 @@ Turn off `withCloseButton`, `closeOnEscape` and `closeOnClickOutside` when the u
 
 ### Open from anywhere
 
-`modals.open()` and `modals.confirm()` open a dialog from any event handler, with no state or JSX of your own. They need `UIKitProvider` with `withModals` (on by default).
+`modals.open()` and `modals.confirm()` open a dialog from any event handler, with no state or JSX of your own. They need `UIKitProvider` with `withModals` (on by default). If you turn that off, render `&lt;ModalRoot /&gt;` yourself where the dialogs should mount.
 
 &lt;Canvas of={DialogStories.Imperative} /&gt;
 
@@ -7117,7 +7121,7 @@ A thumbnail that opens the image full screen, with zoom. Use it for site photos 
 
 ### Gallery
 
-`label` and `meta` caption the thumbnail, like the file name and upload date. `fileSize` (bytes) shows in the viewer&#39;s header. The thumbnail fills its container&#39;s width by default and is 160px tall: set `width` and `height` to change it.
+`label` and `meta` caption the thumbnail, like the file name and upload date. `fileSize` (bytes) shows in the viewer&#39;s header, formatted by `formatBytes()` (`1536` → `1.5 KB`), which is exported for file lists of your own. The thumbnail fills its container&#39;s width by default and is 160px tall: set `width` and `height` to change it.
 
 &lt;Canvas of={Stories.Gallery} /&gt;
 
@@ -11825,6 +11829,8 @@ data={[{ value: &#39;draft&#39;, label: &#39;Draft&#39; }, { value: &#39;archive
 data={[{ group: &#39;Pavement&#39;, items: [&#39;Flexible&#39;, &#39;Rigid&#39;] }]}
 ```
 
+The types are exported: `SelectData` for the whole array, `SelectOption` for `{ value, label, disabled? }` and `SelectOptionGroup` for `{ group, items }`. `MultiSelect` and `Autocomplete` take the same `data`.
+
 &lt;Canvas of={SelectStories.OptionObjects} /&gt;
 
 ### Groups
@@ -14518,7 +14524,7 @@ Built on [ui-sdk Timeline](https://ui-sdk.dev/docs/react/components/timeline). I
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> Toaster</h2>
       <div class="badges">
-        <label for="c-41-components-overlays-toast-props" class="badge ok as-toggle">3 prop types</label>
+        <label for="c-41-components-overlays-toast-props" class="badge ok as-toggle">4 prop types</label>
         
         <label for="c-41-components-overlays-toast-stories" class="badge ok as-toggle">4 stories</label>
         <label for="c-41-components-overlays-toast-docs" class="badge ok as-toggle">1 doc</label>
@@ -14548,15 +14554,21 @@ with `withToaster={false}`.</div>
           <div class="note ok">
             <div class="row">
               <span class="ex-name">Prop types <small>(react-docgen-typescript)</small></span>
-              <span class="badge ok">3 prop types</span>
+              <span class="badge ok">4 prop types</span>
             </div>
             <pre><code>Component: ..\..\packages\ui-kit\src\index.ts::Toaster</code></pre>
             <pre><code>Props:</code></pre>
             <pre><code>align?: &quot;end&quot; | &quot;center&quot; | &quot;start&quot; = end
 
+/**
+ * The small label above each message, per kind. Pass your own to translate
+ * them. A kind with no label shows the message alone.
+ */
+labels?: Partial&lt;Record&lt;ToastKind, ReactNode&gt;&gt;
+
 maxVisible?: number = 3
 
-side?: &quot;top&quot; | &quot;bottom&quot; = bottom</code></pre>
+side?: &quot;top&quot; | &quot;bottom&quot; = top</code></pre>
           </div>
         </div>
     
@@ -14747,7 +14759,7 @@ try {
 
 ### Duration and dismissing
 
-Toasts close after 4 seconds. Set `duration` in ms, or `Infinity` to keep one until it&#39;s dismissed. `toast.dismiss(id)` closes one, and `toast.dismiss()` closes them all. `onDismiss` runs when it closes.
+Toasts close after 4 seconds, or when the › chevron is clicked. Set `duration` in ms, or `Infinity` to keep one until it&#39;s dismissed. `toast.dismiss(id)` closes one, and `toast.dismiss()` closes them all. `onDismiss` runs when it closes.
 
 &lt;Canvas of={Stories.Persistent} /&gt;
 
@@ -14767,7 +14779,7 @@ Also `toast.success`, `toast.error`, `toast.warning`, `toast.info`, `toast.loadi
 
 ### Toaster
 
-Render it yourself only if you set `withToaster={false}` on `UIKitProvider`, for example to change where toasts appear.
+Toasts appear at the top right. Before 0.11 they appeared at the bottom right: to keep that, set `withToaster={false}` on `UIKitProvider` and render `&lt;Toaster side=&quot;bottom&quot; /&gt;`. Each one shows a small label for its kind (&quot;Success&quot;, &quot;Error&quot;, &quot;Warning&quot;, &quot;Info&quot;, &quot;Loading&quot;) above the message; plain `toast()` shows the message alone. Render `Toaster` yourself only if you set `withToaster={false}` on `UIKitProvider`, for example to move toasts with `side` and `align`, or to translate the labels with `labels={{ success: &#39;Berjaya&#39; }}`.
 
 &lt;ArgTypes of={Stories} /&gt;
 
@@ -14776,10 +14788,11 @@ Render it yourself only if you set `withToaster={false}` on `UIKitProvider`, for
 | Selector | Part |
 | --- | --- |
 | `.kit-toaster` | The stack of toasts |
-| `.kit-toast` | One toast |
-| `.kit-toast__icon` | The icon (`[data-type]` is the kind: `success`, `error`…) |
-| `.kit-toast__title`, `.kit-toast__description` | The text |
-| `.kit-toast__close` | The close button |
+| `.kit-toast` | One toast (`[data-type]` is the kind: `success`, `error`…). Set `--kit-toast-accent` to change the colour of its icon, label and edge gradient |
+| `.kit-toast__icon` | The round icon |
+| `.kit-toast__label` | The small label for the kind |
+| `.kit-toast__title`, `.kit-toast__description` | The message and the optional smaller line |
+| `.kit-toast__close` | The › chevron that dismisses it |
 
 ## Accessibility
 
@@ -16141,7 +16154,8 @@ Buttons, inputs and selects of the same `size` share a height, so they line up i
 - **DataTable**, built on AG Grid Community, with a toolbar, row actions, number formatting and client or server pagination.
 - **Overlays:** `Dialog`, `ConfirmDialog`, `modals.open()`, `ActionMenu` (flat, or grouped under headings with descriptions), `Popover`, `toast()`.
 - **Display:** `Badge`, `Card`, `Breadcrumb`, `EmptyState`, `Timeline`, `ImagePreviewer`, `Pagination`, `Loader`, `Avatar`, `Skeleton`, `LoadingOverlay`.
-- **Navigation and disclosure:** `Tabs`, `Accordion`, `Tooltip`, `ScrollArea`.
+- **Layout and navigation:** `AppShell` (header, collapsible sidebar, main and footer), `Tabs`, `Accordion`, `Tooltip`, `ScrollArea`.
+- **Notifications:** `NotificationInbox`, the shared Novu bell and inbox, from `@adhamaa/ui-kit/notifications`.
 
 The behaviour (keyboard handling, focus, ARIA) comes from [ui-sdk](https://www.npmjs.com/package/@ui-sdk/react). The kit adds a consistent look and simple, prop-based APIs on top.
 
@@ -16162,6 +16176,7 @@ Every colour, radius and font comes from CSS variables. Each app applies its own
 - React 19 or newer (a ui-sdk requirement).
 - `react-hook-form` 7.50 or newer, only for `@adhamaa/ui-kit/form`.
 - `ag-grid-community` and `ag-grid-react` 35 or 36, only for `@adhamaa/ui-kit/table`.
+- `@novu/react` 3.21 or newer, only for `@adhamaa/ui-kit/notifications`.
 - Any framework: Next.js (App or Pages router), Vite or anything else. Every component is a client component.
 </code></pre>
           </div>
@@ -16227,14 +16242,15 @@ yarn add @adhamaa/ui-kit
 
 That&#39;s all most apps need. ui-sdk comes with the kit, so don&#39;t install `@ui-sdk/*` yourself: a second copy would split its React context. Requires React 19 or newer.
 
-### Optional: tables and react-hook-form
+### Optional: tables, react-hook-form and notifications
 
-Two parts of the kit live in their own entry points and need a library the kit doesn&#39;t install for you. Add one only if your app imports that entry point:
+Three parts of the kit live in their own entry points and need a library the kit doesn&#39;t install for you. Add one only if your app imports that entry point:
 
 | If you import | Install |
 | --- | --- |
 | `@adhamaa/ui-kit/table` (`DataTable`) | `yarn add ag-grid-community ag-grid-react` (35 or 36) |
 | `@adhamaa/ui-kit/form` (`RHF*` fields, `FormFields`, `FormDialog`) | `yarn add react-hook-form` (7.50 or newer) |
+| `@adhamaa/ui-kit/notifications` (`NotificationInbox`) | `yarn add @novu/react` (3.21 or newer) |
 
 If you import one of these without its library, the build fails with a &quot;module not found&quot; error naming the package to add.
 
@@ -16279,13 +16295,14 @@ import { DataTable } from &#39;@adhamaa/ui-kit/table&#39;
 import { RHFTextInput } from &#39;@adhamaa/ui-kit/form&#39;
 ```
 
-The package has three entry points, so an app that never uses tables or react-hook-form doesn&#39;t load them:
+The package has four entry points, so an app that never uses tables, react-hook-form or notifications doesn&#39;t load them:
 
 | Import from | Contains | Needs |
 | --- | --- | --- |
 | `…/ui-kit` | Theme, fields, overlays, display | (ui-sdk is included) |
 | `…/ui-kit/form` | `RHF*` fields, `FormFields`, `FormDialog` | react-hook-form |
 | `…/ui-kit/table` | `DataTable`, AG Grid theme, cell editors | AG Grid |
+| `…/ui-kit/notifications` | `NotificationInbox` | `@novu/react` |
 </code></pre>
           </div>
         </div>
@@ -16425,6 +16442,8 @@ import { createAgGridTheme } from &#39;@adhamaa/ui-kit/table&#39;
 const gridTheme = createAgGridTheme({ rowVerticalPaddingScale: 0.8 })
 &lt;AgGridReact theme={gridTheme} … /&gt;
 ```
+
+With no changes, `getDefaultAgGridTheme()` returns the table&#39;s own theme, created once and shared.
 
 ## Override one component
 
@@ -16580,6 +16599,21 @@ const RHFRating = createRHFField(Rating, ({ field }) =&gt; ({
 ```
 
 The component receives `name`, `ref`, `error` (the message) and `withAsterisk` automatically.
+
+When `createRHFField`&#39;s mapping isn&#39;t enough, write the field with `useFieldController`. It&#39;s react-hook-form&#39;s `useController` plus the kit&#39;s error handling: `error` is the message to show, or `false`.
+
+```tsx
+import { useFieldController } from &#39;@adhamaa/ui-kit/form&#39;
+
+function RHFRating({ name, control, rules, label }) {
+  const { field, error } = useFieldController({ name, control, rules })
+  return &lt;Rating label={label} value={field.value ?? 0} onChange={field.onChange} onBlur={field.onBlur} error={error} /&gt;
+}
+```
+
+`normalizeError(error, fallback?)` turns a react-hook-form `FieldError` into that message, and `useFieldDefaults()` reads the `requiredMessage` set by `RHFFieldDefaults`.
+
+To give your own control the kit&#39;s label, description, error and asterisk, wrap it in `FieldShell` from `@adhamaa/ui-kit`. Every kit field renders through it, so ids and ARIA attributes are wired the same way.
 </code></pre>
           </div>
         </div>
@@ -16779,7 +16813,8 @@ Paste this into your app&#39;s `AGENTS.md` or `CLAUDE.md`, so the assistant uses
 - Build UI with `@adhamaa/ui-kit` (C-UI-KIT). Look up components and props with the
   `c-ui-kit` MCP server, or https://adhamaa.github.io/C-UI-KIT-docs/llms.txt.
 - Import components from `@adhamaa/ui-kit`, the DataTable from `@adhamaa/ui-kit/table`,
-  and react-hook-form fields (`RHF*`, `FormFields`, `FormDialog`) from `@adhamaa/ui-kit/form`.
+  react-hook-form fields (`RHF*`, `FormFields`, `FormDialog`) from `@adhamaa/ui-kit/form`,
+  and the notification bell (`NotificationInbox`) from `@adhamaa/ui-kit/notifications`.
 - Never install or import `@ui-sdk/*`: the kit brings it.
 - Style with the theme tokens (`var(--ui-primary)`, `tokenVar(&#39;border&#39;)`…), not hard-coded colours.
 ```
@@ -16885,10 +16920,179 @@ export function Providers({ children }: { children: React.ReactNode }) {
   aria-label="Docs">
   <div class="head">
     <div class="title">
+      <h2><span class="status-dot dot-ok"></span> Components/Notifications/NotificationInbox</h2>
+      <div class="badges">
+        
+        <label for="doc-7-components-notifications-notificationinbox-docs-content" class="badge ok as-toggle">view content</label>
+      </div>
+    </div>
+    <div class="meta" title="./src/stories/Notifications/NotificationInbox.mdx">components-notifications-notificationinbox--docs · ./src/stories/Notifications/NotificationInbox.mdx</div>
+    <div># NotificationInbox The notification bell and inbox every app uses. It shows the signed-in...</div>
+  </div>
+
+  <!-- Hidden toggles must be siblings BEFORE .panels -->
+  
+  <input id="doc-7-components-notifications-notificationinbox-docs-content" class="tg tg-content" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+        <div class="panel panel-content">
+          <div class="mdx-content">
+            <pre><code>import { ArgTypes, Meta, Source } from &#39;@storybook/addon-docs/blocks&#39;
+import { NotificationInbox } from &#39;@adhamaa/ui-kit/notifications&#39;
+
+&lt;Meta title=&quot;Components/Notifications/NotificationInbox&quot; /&gt;
+
+# NotificationInbox
+
+The notification bell and inbox every app uses. It shows the signed-in user&#39;s notifications from every app in their tenant, sent through the shared Novu workflow by `@adhamaa/notify`, and follows the kit theme and colour scheme.
+
+&lt;Source language=&quot;tsx&quot; dark code={`import { NotificationInbox } from &#39;@adhamaa/ui-kit/notifications&#39;`} /&gt;
+
+There is no live example on this page: the inbox needs a Novu environment and a signed-in subscriber.
+
+## Install
+
+The inbox lives in its own entry point, `@adhamaa/ui-kit/notifications`, and needs Novu&#39;s React package. Install it only in apps that show the bell:
+
+```bash
+yarn add @novu/react
+```
+
+Version 3.21 or newer. Without it, importing the entry point fails with a &quot;module not found&quot; error naming `@novu/react`.
+
+## Usage
+
+The browser never sees the Novu secret. The app&#39;s own server route reads the session, signs the subscriber and tenant with `@adhamaa/notify`, and returns them. The bell fetches that route and passes the result on:
+
+```ts
+// app/api/notifications/subscriber/route.ts
+import { notificationContext, signContext, signSubscriber } from &#39;@adhamaa/notify&#39;
+import { NextResponse } from &#39;next/server&#39;
+import { auth } from &#39;@/auth&#39;
+
+export async function GET() {
+  const session = await auth()
+  const subscriberId = session?.user?.user_id // Keycloak preferred_username
+  const tenant = session?.user?.tenantUuid
+  if (!subscriberId || !tenant) {
+    return NextResponse.json({ message: &#39;Not signed in&#39; }, { status: 401 })
+  }
+
+  const secret = process.env.NOVU_SECRET_KEY
+  return NextResponse.json(
+    secret
+      ? {
+          subscriberId,
+          tenant,
+          subscriberHash: signSubscriber(subscriberId, secret),
+          contextHash: signContext(notificationContext(tenant), secret),
+        }
+      : { subscriberId, tenant },
+    { headers: { &#39;Cache-Control&#39;: &#39;private, no-store&#39; } },
+  )
+}
+```
+
+```tsx
+&#39;use client&#39;
+import { NotificationInbox } from &#39;@adhamaa/ui-kit/notifications&#39;
+import { useQuery } from &#39;@tanstack/react-query&#39;
+import { useRouter } from &#39;next/navigation&#39;
+
+export function NotificationBell() {
+  const router = useRouter()
+  const { data: subscriber } = useQuery({
+    queryKey: [&#39;notification-subscriber&#39;],
+    queryFn: () =&gt;
+      fetch(&#39;/api/notifications/subscriber&#39;, { cache: &#39;no-store&#39; }).then((r) =&gt;
+        r.ok ? r.json() : null,
+      ),
+    staleTime: Infinity,
+  })
+
+  if (!subscriber) return null
+
+  return (
+    &lt;NotificationInbox
+      applicationIdentifier={process.env.NEXT_PUBLIC_NOVU_APP_ID!}
+      subscriberId={subscriber.subscriberId}
+      tenant={subscriber.tenant}
+      subscriberHash={subscriber.subscriberHash}
+      contextHash={subscriber.contextHash}
+      backendUrl={process.env.NEXT_PUBLIC_NOVU_API_URL}
+      socketUrl={process.env.NEXT_PUBLIC_NOVU_WS_URL}
+      apps={[
+        { key: &#39;civion&#39;, label: &#39;Subcon Claim&#39; },
+        { key: &#39;civision&#39;, label: &#39;Main Claim&#39; },
+      ]}
+      onNavigate={(path) =&gt; router.push(path)}
+    /&gt;
+  )
+}
+```
+
+## How it works
+
+- **Tenant:** the inbox sends `{ tenant }` as its Novu context, and Novu shows only notifications triggered with exactly the same context. `@adhamaa/notify` triggers with that context, so a user who belongs to two tenants sees only the current one&#39;s.
+- **HMAC:** pass `subscriberHash` and `contextHash` once HMAC is on in the Novu environment. Without them, a Novu environment with HMAC on rejects the inbox.
+- **Tabs:** with `apps`, the inbox shows an &quot;All&quot; tab, then one tab per app that keeps notifications whose `payload.app` equals the app&#39;s `key`. Leave `apps` out for a single list. Rename the first tab with `allTabLabel`.
+- **Links:** a notification&#39;s `redirect_url` is handed to `onNavigate`. Use the router for paths inside the app, and `window.location.assign` for links to another app.
+- **Region:** Novu Cloud US is the default. Set `backendUrl` and `socketUrl` for another region or a self-hosted Novu.
+
+## Props
+
+&lt;ArgTypes of={NotificationInbox} /&gt;
+
+## Styling
+
+The inbox maps Novu&#39;s colour variables onto the kit&#39;s CSS variables (`--ui-background`, `--ui-primary`, `--ui-radius`…), so it follows `defineTheme()` and dark mode with nothing extra. The mapping is exported as `kitInboxVariables`.
+
+To change one thing, pass Novu `appearance`. It&#39;s merged over the kit theme, and its `variables` over `kitInboxVariables`:
+
+```tsx
+&lt;NotificationInbox {...props} appearance={{ variables: { colorPrimary: &#39;#b58b2c&#39; } }} /&gt;
+```
+
+`localization` takes Novu&#39;s text overrides, to translate the inbox:
+
+```tsx
+&lt;NotificationInbox {...props} allTabLabel=&quot;Semua&quot; localization={{ &#39;inbox.filters.labels.default&#39;: &#39;Peti masuk&#39; }} /&gt;
+```
+
+### Helpers
+
+| Export | What it is |
+| --- | --- |
+| `kitInboxVariables` | Novu `appearance.variables` pointing at the kit&#39;s CSS variables |
+| `inboxTabs(apps, allTabLabel?)` | The Novu `tabs` the inbox builds from `apps`, for apps that render Novu&#39;s `Inbox` themselves |
+| `NotificationApp` | The type of one `apps` entry: `{ key, label }` |
+
+## Accessibility
+
+Built on Novu&#39;s [Inbox](https://docs.novu.co/platform/inbox/overview). The bell is a button with an unread count, and the inbox opens as a popover you can move through and close from the keyboard.
+
+## Related
+
+- **@adhamaa/notify** (in the C-UI-KIT repository): sends the notifications, and signs the subscriber and context on the server.
+- **AppShell**: put the bell in `AppShell.Header`.
+- **Toast**: for short messages about something the user just did, not for notifications that need to stay.
+</code></pre>
+          </div>
+        </div>
+  </div>
+</article>
+<article
+  class="card is-doc no-doc-error"
+  role="listitem"
+  aria-label="Docs">
+  <div class="head">
+    <div class="title">
       <h2><span class="status-dot dot-ok"></span> Contributing</h2>
       <div class="badges">
         
-        <label for="doc-7-contributing-docs-content" class="badge ok as-toggle">view content</label>
+        <label for="doc-8-contributing-docs-content" class="badge ok as-toggle">view content</label>
       </div>
     </div>
     <div class="meta" title="./src/docs/Contributing.mdx">contributing--docs · ./src/docs/Contributing.mdx</div>
@@ -16897,7 +17101,7 @@ export function Providers({ children }: { children: React.ReactNode }) {
 
   <!-- Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="doc-7-contributing-docs-content" class="tg tg-content" type="checkbox" hidden />
+  <input id="doc-8-contributing-docs-content" class="tg tg-content" type="checkbox" hidden />
 
   <div class="panels">
     

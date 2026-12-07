@@ -104,6 +104,8 @@ const gridTheme = createAgGridTheme({ rowVerticalPaddingScale: 0.8 })
 <AgGridReact theme={gridTheme} … />
 ```
 
+With no changes, `getDefaultAgGridTheme()` returns the table's own theme, created once and shared.
+
 ## Override one component
 
 Every component accepts `className`, and form fields accept `classNames` per part (`root`, `label`, `control`, `description`, `error`):

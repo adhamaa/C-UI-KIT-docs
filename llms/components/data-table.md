@@ -95,6 +95,8 @@ Set `type` on a column to format it: `currency` (Malaysian ringgit by default), 
 
 With `tableSettings.autoFormatColumns`, columns named like amounts, percentages or counts are formatted without a `type`, as SWIFTO did.
 
+The formatting is exported from `@adhamaa/ui-kit/table` for use outside the grid, like a totals card: `formatQuantity(value, kind, numberFormatting?)` formats one value as `'currency'`, `'percentage'` or `'number'`, and `parseNumber(value)` reads `"RM 1,200.50"` as `1200.5` (or `null`). `quantitativeColumnTypes()`, `detectKind()` and `autoTypeColumns()` are the column types and name guessing the table uses.
+
 ```tsx
 const AutoFormattedColumns = () => <DataTable
     data={rows.slice(0, 10)}

@@ -48,7 +48,7 @@ const Playground = () => <ImagePreviewer
 
 ### Gallery
 
-`label` and `meta` caption the thumbnail, like the file name and upload date. `fileSize` (bytes) shows in the viewer's header. The thumbnail fills its container's width by default and is 160px tall: set `width` and `height` to change it.
+`label` and `meta` caption the thumbnail, like the file name and upload date. `fileSize` (bytes) shows in the viewer's header, formatted by `formatBytes()` (`1536` → `1.5 KB`), which is exported for file lists of your own. The thumbnail fills its container's width by default and is 160px tall: set `width` and `height` to change it.
 
 ```tsx
 const Gallery = () => (

@@ -83,6 +83,8 @@ data={[{ value: 'draft', label: 'Draft' }, { value: 'archived', label: 'Archived
 data={[{ group: 'Pavement', items: ['Flexible', 'Rigid'] }]}
 ```
 
+The types are exported: `SelectData` for the whole array, `SelectOption` for `{ value, label, disabled? }` and `SelectOptionGroup` for `{ group, items }`. `MultiSelect` and `Autocomplete` take the same `data`.
+
 ```tsx
 const OptionObjects = () => <Select
     label="Status"

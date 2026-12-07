@@ -108,7 +108,7 @@ const WithAction = () => (
 
 ### Duration and dismissing
 
-Toasts close after 4 seconds. Set `duration` in ms, or `Infinity` to keep one until it's dismissed. `toast.dismiss(id)` closes one, and `toast.dismiss()` closes them all. `onDismiss` runs when it closes.
+Toasts close after 4 seconds, or when the › chevron is clicked. Set `duration` in ms, or `Infinity` to keep one until it's dismissed. `toast.dismiss(id)` closes one, and `toast.dismiss()` closes them all. `onDismiss` runs when it closes.
 
 ```tsx
 const Persistent = () => (
@@ -148,23 +148,25 @@ Also `toast.success`, `toast.error`, `toast.warning`, `toast.info`, `toast.loadi
 
 ### Toaster
 
-Render it yourself only if you set `withToaster={false}` on `UIKitProvider`, for example to change where toasts appear.
+Toasts appear at the top right. Before 0.11 they appeared at the bottom right: to keep that, set `withToaster={false}` on `UIKitProvider` and render `<Toaster side="bottom" />`. Each one shows a small label for its kind ("Success", "Error", "Warning", "Info", "Loading") above the message; plain `toast()` shows the message alone. Render `Toaster` yourself only if you set `withToaster={false}` on `UIKitProvider`, for example to move toasts with `side` and `align`, or to translate the labels with `labels={{ success: 'Berjaya' }}`.
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `side` | `'top' \| 'bottom'` | `bottom` |  |
+| `side` | `'top' \| 'bottom'` | `top` |  |
 | `align` | `'end' \| 'center' \| 'start'` | `end` |  |
 | `maxVisible` | `number` | `3` |  |
+| `labels` | `Partial<Record<ToastKind, ReactNode>>` |  | The small label above each message, per kind. Pass your own to translate them. A kind with no label shows the message alone. |
 
 ## Styling
 
 | Selector | Part |
 | --- | --- |
 | `.kit-toaster` | The stack of toasts |
-| `.kit-toast` | One toast |
-| `.kit-toast__icon` | The icon (`[data-type]` is the kind: `success`, `error`…) |
-| `.kit-toast__title`, `.kit-toast__description` | The text |
-| `.kit-toast__close` | The close button |
+| `.kit-toast` | One toast (`[data-type]` is the kind: `success`, `error`…). Set `--kit-toast-accent` to change the colour of its icon, label and edge gradient |
+| `.kit-toast__icon` | The round icon |
+| `.kit-toast__label` | The small label for the kind |
+| `.kit-toast__title`, `.kit-toast__description` | The message and the optional smaller line |
+| `.kit-toast__close` | The › chevron that dismisses it |
 
 ## Accessibility
 
