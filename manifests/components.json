@@ -58,7 +58,7 @@
         "tags": {
           "example": "<Button leftSection={<PlusIcon />} onClick={save}>Save</Button>\n<Button variant=\"outline\" size=\"sm\">Cancel</Button>"
         },
-        "filePath": "D:/owl.ai/repo/C-UI-KIT/packages/ui-kit/src/index.ts",
+        "filePath": "D:/OWL.AI/repo/C-UI-KIT/packages/ui-kit/src/index.ts",
         "description": "A button with the kit's variants. Return a Promise from `onClick` and it\nshows as pending until the Promise settles, so a form can't submit twice.",
         "displayName": "Button",
         "methods": [],
@@ -400,7 +400,7 @@
         "tags": {
           "example": "<Checkbox label=\"Publish to ATM\" defaultChecked />"
         },
-        "filePath": "D:/owl.ai/repo/C-UI-KIT/packages/ui-kit/src/index.ts",
+        "filePath": "D:/OWL.AI/repo/C-UI-KIT/packages/ui-kit/src/index.ts",
         "description": "A checkbox with its label beside it.",
         "displayName": "Checkbox",
         "methods": [],
@@ -757,7 +757,7 @@
         "tags": {
           "example": "<Chip defaultChecked>Overdue</Chip>"
         },
-        "filePath": "D:/owl.ai/repo/C-UI-KIT/packages/ui-kit/src/index.ts",
+        "filePath": "D:/OWL.AI/repo/C-UI-KIT/packages/ui-kit/src/index.ts",
         "description": "A pill that toggles on and off, for filters and tags.",
         "displayName": "Chip",
         "methods": [],
@@ -932,7 +932,7 @@
         "tags": {
           "example": "<ColorInput label=\"Brand colour\" defaultValue=\"#f2c45a\" />"
         },
-        "filePath": "D:/owl.ai/repo/C-UI-KIT/packages/ui-kit/src/index.ts",
+        "filePath": "D:/OWL.AI/repo/C-UI-KIT/packages/ui-kit/src/index.ts",
         "description": "A text field for a colour, with a swatch that opens a picker.",
         "displayName": "ColorInput",
         "methods": [],
@@ -1339,7 +1339,7 @@
         "tags": {
           "example": "<FileInput label=\"Attachment\" accept=\".pdf\" />\n<FileInput\n  label=\"Site photos\"\n  variant=\"dropzone\"\n  preview=\"cards\"\n  multiple\n  accept=\"image/*\"\n  maxSize={100 * 1024 ** 2}\n  placeholder=\"Drop your document here\"\n  hint=\"Maximum upload file: 100 MB\"\n/>"
         },
-        "filePath": "D:/owl.ai/repo/C-UI-KIT/packages/ui-kit/src/index.ts",
+        "filePath": "D:/OWL.AI/repo/C-UI-KIT/packages/ui-kit/src/index.ts",
         "description": "Pick or drop files. With `multiple`, the value is a `File[]`; without, a\nsingle `File` or `null`. Files already chosen are never added twice\n(same name and size).",
         "displayName": "FileInput",
         "methods": [],
@@ -1877,7 +1877,7 @@
         "tags": {
           "example": "<NumberInput label=\"Contract value\" prefix=\"RM\" decimalScale={2} fixedDecimalScale />\n<NumberInput label=\"Lanes\" min={1} max={8} withControls />"
         },
-        "filePath": "D:/owl.ai/repo/C-UI-KIT/packages/ui-kit/src/index.ts",
+        "filePath": "D:/OWL.AI/repo/C-UI-KIT/packages/ui-kit/src/index.ts",
         "description": "A field for numbers: it parses typed text, clamps to `min`/`max` and\nformats for display, while the value stays a plain number.",
         "displayName": "NumberInput",
         "methods": [],
@@ -2415,7 +2415,7 @@
         "tags": {
           "example": "<PasswordInput label=\"Password\" autoComplete=\"new-password\" required />"
         },
-        "filePath": "D:/owl.ai/repo/C-UI-KIT/packages/ui-kit/src/index.ts",
+        "filePath": "D:/OWL.AI/repo/C-UI-KIT/packages/ui-kit/src/index.ts",
         "description": "A password field with a show/hide toggle.",
         "displayName": "PasswordInput",
         "methods": [],
@@ -2797,7 +2797,7 @@
         "tags": {
           "example": "<RadioGroup label=\"Severity\" data={['Low', 'Medium', 'High']} orientation=\"horizontal\" />"
         },
-        "filePath": "D:/owl.ai/repo/C-UI-KIT/packages/ui-kit/src/index.ts",
+        "filePath": "D:/OWL.AI/repo/C-UI-KIT/packages/ui-kit/src/index.ts",
         "description": "Pick one of a few options, all visible at once.",
         "displayName": "RadioGroup",
         "methods": [],
@@ -3152,7 +3152,7 @@
         "tags": {
           "example": "<SearchInput placeholder=\"Search packages\" onSearch={setQuery} />"
         },
-        "filePath": "D:/owl.ai/repo/C-UI-KIT/packages/ui-kit/src/index.ts",
+        "filePath": "D:/OWL.AI/repo/C-UI-KIT/packages/ui-kit/src/index.ts",
         "description": "A text field for searching: a search icon, a clear button and a\ndebounced `onSearch`.",
         "displayName": "SearchInput",
         "methods": [],
@@ -3549,7 +3549,7 @@
         "tags": {
           "example": "<SegmentedControl aria-label=\"View\" data={['List', 'Map']} defaultValue=\"List\" />"
         },
-        "filePath": "D:/owl.ai/repo/C-UI-KIT/packages/ui-kit/src/index.ts",
+        "filePath": "D:/OWL.AI/repo/C-UI-KIT/packages/ui-kit/src/index.ts",
         "description": "A row of mutually exclusive options, like view switches.",
         "displayName": "SegmentedControl",
         "methods": [],
@@ -3894,7 +3894,7 @@
         "tags": {
           "example": "<Switch label=\"Active\" defaultChecked />\n<Switch label=\"DLP status\" labelPosition=\"top\" size=\"lg\" />"
         },
-        "filePath": "D:/owl.ai/repo/C-UI-KIT/packages/ui-kit/src/index.ts",
+        "filePath": "D:/OWL.AI/repo/C-UI-KIT/packages/ui-kit/src/index.ts",
         "description": "An on/off switch with its label beside it (or above it, with\n`labelPosition=\"top\"`).",
         "displayName": "Switch",
         "methods": [],
@@ -4262,7 +4262,7 @@
         "tags": {
           "example": "<TextInput label=\"Package name\" required placeholder=\"PKG-001\" />\n<TextInput label=\"Email\" type=\"email\" error=\"Enter a valid email\" />"
         },
-        "filePath": "D:/owl.ai/repo/C-UI-KIT/packages/ui-kit/src/index.ts",
+        "filePath": "D:/OWL.AI/repo/C-UI-KIT/packages/ui-kit/src/index.ts",
         "description": "A single-line text field with a label, description and error.",
         "displayName": "TextInput",
         "methods": [],
@@ -4641,7 +4641,7 @@
         "tags": {
           "example": "<Textarea label=\"Remarks\" autosize minRows={2} maxRows={6} />"
         },
-        "filePath": "D:/owl.ai/repo/C-UI-KIT/packages/ui-kit/src/index.ts",
+        "filePath": "D:/OWL.AI/repo/C-UI-KIT/packages/ui-kit/src/index.ts",
         "description": "A multi-line text field.",
         "displayName": "Textarea",
         "methods": [],
@@ -5028,7 +5028,7 @@
         "tags": {
           "example": "<Autocomplete label=\"District\" data={districts} />"
         },
-        "filePath": "D:/owl.ai/repo/C-UI-KIT/packages/ui-kit/src/index.ts",
+        "filePath": "D:/OWL.AI/repo/C-UI-KIT/packages/ui-kit/src/index.ts",
         "description": "A text field that suggests values as you type. Unlike Select, any text is\na valid value.",
         "displayName": "Autocomplete",
         "methods": [],
@@ -5410,7 +5410,7 @@
         "tags": {
           "example": "<InfiniteSelect\n  label=\"Contractor\"\n  loadOptions={async ({ search, page, signal }) => {\n    const res = await api.contractors({ search, page, size: 20 }, { signal })\n    return {\n      options: res.data.map((c) => ({ value: c.uuid, label: c.name })),\n      hasMore: res.meta.page < res.meta.last_page,\n    }\n  }}\n/>"
         },
-        "filePath": "D:/owl.ai/repo/C-UI-KIT/packages/ui-kit/src/index.ts",
+        "filePath": "D:/OWL.AI/repo/C-UI-KIT/packages/ui-kit/src/index.ts",
         "description": "A Select (or MultiSelect with `multiple`) whose options come from a\npaged, searchable source: an API. It debounces search, loads the next\npage on scroll, cancels stale requests and keeps labels for selected\nvalues. It has no data-library dependency; wrap any fetcher.",
         "displayName": "InfiniteSelect",
         "methods": [],
@@ -6035,7 +6035,7 @@
         "tags": {
           "example": "<MultiSelect label=\"Tags\" data={tags} maxValues={5} clearable />\n<MultiSelect\n  label=\"Labels\"\n  data={labels}\n  creatable\n  onCreateOption={(q) => ({ value: q, label: q })}\n/>"
         },
-        "filePath": "D:/owl.ai/repo/C-UI-KIT/packages/ui-kit/src/index.ts",
+        "filePath": "D:/OWL.AI/repo/C-UI-KIT/packages/ui-kit/src/index.ts",
         "description": "Pick several options, shown as removable chips, with type-to-filter.\nSupports creating options and server-side search with infinite scroll.\nReplaces Mantine's MultiSelect and SWIFTO's ComboMultiSelect.",
         "displayName": "MultiSelect",
         "methods": [],
@@ -6579,7 +6579,7 @@
         "tags": {
           "example": "<Select label=\"Status\" data={['Draft', 'Published']} />\n<Select\n  label=\"Contractor\"\n  searchable\n  data={contractors.map((c) => ({ value: c.uuid, label: c.name }))}\n  hasMore={hasNextPage}\n  onLoadMore={fetchNextPage}\n  onSearchChange={setSearch}\n/>"
         },
-        "filePath": "D:/owl.ai/repo/C-UI-KIT/packages/ui-kit/src/index.ts",
+        "filePath": "D:/OWL.AI/repo/C-UI-KIT/packages/ui-kit/src/index.ts",
         "description": "Pick one option from a list. Add `searchable` to filter, and the async\nprops (`onSearchChange`, `hasMore`, `onLoadMore`, `loading`) for\nserver-side search and infinite scroll.",
         "displayName": "Select",
         "methods": [],
@@ -7126,7 +7126,7 @@
         "tags": {
           "example": "<DatePicker label=\"Start date\" clearable minDate=\"2026-01-01\" />\n<DatePicker label=\"Due\" placeholder=\"Pick a date\" locale=\"en-GB\"\n  displayFormat={{ day: 'numeric', month: 'long', year: 'numeric' }} />"
         },
-        "filePath": "D:/owl.ai/repo/C-UI-KIT/packages/ui-kit/src/index.ts",
+        "filePath": "D:/OWL.AI/repo/C-UI-KIT/packages/ui-kit/src/index.ts",
         "description": "A date field: type the date or pick it from a calendar. Values are ISO\n`YYYY-MM-DD` strings, the same as Mantine 8's date inputs. With\n`displayFormat`, the field shows the date written out and opens the\ncalendar when pressed, like Mantine's `DatePickerInput`.",
         "displayName": "DatePicker",
         "methods": [],
@@ -7587,7 +7587,7 @@
         "tags": {
           "example": "<MonthPicker label=\"Reporting month\" defaultValue=\"2026-03\" clearable />"
         },
-        "filePath": "D:/owl.ai/repo/C-UI-KIT/packages/ui-kit/src/index.ts",
+        "filePath": "D:/OWL.AI/repo/C-UI-KIT/packages/ui-kit/src/index.ts",
         "description": "A month field: opens a year switcher and a grid of months. Values are\n`YYYY-MM` strings. Arrow keys move between months, Page Up / Page Down\nchange the year.",
         "displayName": "MonthPicker",
         "methods": [],
@@ -8029,7 +8029,7 @@
         "tags": {
           "example": "<TimeInput label=\"Inspection time\" defaultValue=\"09:30\" />"
         },
-        "filePath": "D:/owl.ai/repo/C-UI-KIT/packages/ui-kit/src/index.ts",
+        "filePath": "D:/OWL.AI/repo/C-UI-KIT/packages/ui-kit/src/index.ts",
         "description": "A time field, typed segment by segment. Values are 24-hour `HH:mm`.",
         "displayName": "TimeInput",
         "methods": [],
@@ -8425,7 +8425,7 @@
         "tags": {
           "example": "<ActionMenu items={[\n  { label: 'Edit', onClick: edit },\n  { type: 'separator' },\n  { label: 'Delete', danger: true, onClick: remove },\n]} />\n<ActionMenu\n  aria-label=\"Settings\"\n  trigger={<CogIcon />}\n  width={360}\n  align=\"end\"\n  items={[\n    { type: 'group', label: 'Personal', items: [\n      { label: 'Profile', description: 'Your name and photo', onClick: openProfile },\n    ] },\n  ]}\n/>"
         },
-        "filePath": "D:/owl.ai/repo/C-UI-KIT/packages/ui-kit/src/index.ts",
+        "filePath": "D:/OWL.AI/repo/C-UI-KIT/packages/ui-kit/src/index.ts",
         "description": "A button that opens a list of actions: the \"⋮\" row menu, or any\noverflow menu. Items can be grouped under headings and carry a second\nline of description.",
         "displayName": "ActionMenu",
         "methods": [],
@@ -8668,7 +8668,7 @@
       "jsDocTags": {},
       "reactDocgenTypescript": {
         "tags": {},
-        "filePath": "D:/owl.ai/repo/C-UI-KIT/packages/ui-kit/src/index.ts",
+        "filePath": "D:/OWL.AI/repo/C-UI-KIT/packages/ui-kit/src/index.ts",
         "description": "",
         "displayName": "Dialog",
         "methods": [],
@@ -9000,7 +9000,7 @@
         "tags": {
           "example": "<Popover aria-label=\"Notifications\" trigger={<BellIcon />} title=\"Notifications\" align=\"end\">\n  <NotificationList />\n</Popover>"
         },
-        "filePath": "D:/owl.ai/repo/C-UI-KIT/packages/ui-kit/src/index.ts",
+        "filePath": "D:/OWL.AI/repo/C-UI-KIT/packages/ui-kit/src/index.ts",
         "description": "A button that opens a floating panel of any content: a notification\nlist, a filter form, extra details. Escape and a press outside close it,\nand focus returns to the trigger. Use `ActionMenu` for a list of actions.",
         "displayName": "Popover",
         "methods": [],
@@ -9289,7 +9289,7 @@
       "description": "Where toasts appear. `UIKitProvider` renders one; render it yourself only\nwith `withToaster={false}`.",
       "reactDocgenTypescript": {
         "tags": {},
-        "filePath": "D:/owl.ai/repo/C-UI-KIT/packages/ui-kit/src/index.ts",
+        "filePath": "D:/OWL.AI/repo/C-UI-KIT/packages/ui-kit/src/index.ts",
         "description": "Where toasts appear. `UIKitProvider` renders one; render it yourself only\nwith `withToaster={false}`.",
         "displayName": "Toaster",
         "methods": [],
@@ -9429,7 +9429,7 @@
         "tags": {
           "example": "<Tooltip label=\"Export to PDF\">\n  <IconButton aria-label=\"Export PDF\"><FileTextIcon /></IconButton>\n</Tooltip>"
         },
-        "filePath": "D:/owl.ai/repo/C-UI-KIT/packages/ui-kit/src/index.ts",
+        "filePath": "D:/OWL.AI/repo/C-UI-KIT/packages/ui-kit/src/index.ts",
         "description": "A short hint on hover or focus. Pressing the trigger toggles it on touch\nscreens.",
         "displayName": "Tooltip",
         "methods": [],
@@ -9683,7 +9683,7 @@
         "tags": {
           "example": "<Loader />\n<Loader variant=\"spinner\" size=\"sm\" />"
         },
-        "filePath": "D:/owl.ai/repo/C-UI-KIT/packages/ui-kit/src/index.ts",
+        "filePath": "D:/OWL.AI/repo/C-UI-KIT/packages/ui-kit/src/index.ts",
         "description": "Shows that something is loading. Replaces `StaggeredDotsLoader`.",
         "displayName": "Loader",
         "methods": [],
@@ -9859,7 +9859,7 @@
         "tags": {
           "example": "<div style={{ position: 'relative' }}>\n  <LoadingOverlay visible={isFetching} />\n  <Table />\n</div>"
         },
-        "filePath": "D:/owl.ai/repo/C-UI-KIT/packages/ui-kit/src/index.ts",
+        "filePath": "D:/OWL.AI/repo/C-UI-KIT/packages/ui-kit/src/index.ts",
         "description": "Covers its parent with a translucent layer and a loader. The parent needs\n`position: relative`.",
         "displayName": "LoadingOverlay",
         "methods": [],
@@ -9966,7 +9966,7 @@
         "tags": {
           "example": "<Skeleton height={20} width=\"60%\" />\n<Skeleton circle height={40} />\n<Skeleton visible={isLoading}><Chart data={data} /></Skeleton>"
         },
-        "filePath": "D:/owl.ai/repo/C-UI-KIT/packages/ui-kit/src/index.ts",
+        "filePath": "D:/OWL.AI/repo/C-UI-KIT/packages/ui-kit/src/index.ts",
         "description": "A placeholder shape while content loads.",
         "displayName": "Skeleton",
         "methods": [],
@@ -10126,7 +10126,7 @@
         "tags": {
           "example": "<Avatar src={user.photo} name={user.fullName} size=\"lg\" />"
         },
-        "filePath": "D:/owl.ai/repo/C-UI-KIT/packages/ui-kit/src/index.ts",
+        "filePath": "D:/OWL.AI/repo/C-UI-KIT/packages/ui-kit/src/index.ts",
         "description": "A user's picture, with their initials while it loads or if there isn't one.",
         "displayName": "Avatar",
         "methods": [],
@@ -10297,7 +10297,7 @@
         "tags": {
           "example": "<Badge color=\"success\">Published</Badge>\n<Badge color=\"warning\" variant=\"dot\">Pending review</Badge>"
         },
-        "filePath": "D:/owl.ai/repo/C-UI-KIT/packages/ui-kit/src/index.ts",
+        "filePath": "D:/OWL.AI/repo/C-UI-KIT/packages/ui-kit/src/index.ts",
         "description": "A short label for a status or a count.",
         "displayName": "Badge",
         "methods": [],
@@ -10434,7 +10434,7 @@
         "tags": {
           "example": "<Card title=\"Contract\" description=\"Key dates and value\" actions={<Button size=\"sm\">Edit</Button>}>\n  …\n</Card>"
         },
-        "filePath": "D:/owl.ai/repo/C-UI-KIT/packages/ui-kit/src/index.ts",
+        "filePath": "D:/OWL.AI/repo/C-UI-KIT/packages/ui-kit/src/index.ts",
         "description": "A surface that groups related content, with an optional header.",
         "displayName": "Card",
         "methods": [],
@@ -10632,7 +10632,7 @@
         "tags": {
           "example": "<EmptyState title=\"No packages yet\" description=\"Create one to get started.\" action={<Button>New package</Button>} />"
         },
-        "filePath": "D:/owl.ai/repo/C-UI-KIT/packages/ui-kit/src/index.ts",
+        "filePath": "D:/OWL.AI/repo/C-UI-KIT/packages/ui-kit/src/index.ts",
         "description": "A placeholder for an empty list, a missing result or a feature that's not\nready yet. Replaces `ComingSoon`.",
         "displayName": "EmptyState",
         "methods": [],
@@ -10786,7 +10786,7 @@
         "tags": {
           "example": "<ImagePreviewer src={photo.url} alt=\"Pothole at KM 12\" label=\"IMG_2041.jpg\" meta=\"12 Nov 2026\" />"
         },
-        "filePath": "D:/owl.ai/repo/C-UI-KIT/packages/ui-kit/src/index.ts",
+        "filePath": "D:/OWL.AI/repo/C-UI-KIT/packages/ui-kit/src/index.ts",
         "description": "A thumbnail that opens the image full screen, with zoom.",
         "displayName": "ImagePreviewer",
         "methods": [],
@@ -10952,7 +10952,7 @@
         "tags": {
           "example": "<ScrollArea maxHeight={300} aria-label=\"Notifications\">…</ScrollArea>"
         },
-        "filePath": "D:/owl.ai/repo/C-UI-KIT/packages/ui-kit/src/index.ts",
+        "filePath": "D:/OWL.AI/repo/C-UI-KIT/packages/ui-kit/src/index.ts",
         "description": "A scrollable box with slim, themed scrollbars.",
         "displayName": "ScrollArea",
         "methods": [],
@@ -11104,7 +11104,7 @@
         "tags": {
           "example": "<Timeline events={[\n  { id: '1', title: 'Submitted', actor: 'Aina', dateTime: '2026-11-10T09:12', time: '10 Nov, 9:12 AM', status: 'success' },\n  { id: '2', title: 'Under review', status: 'pending' },\n]} />\n<Timeline variant=\"status\" appearance=\"card\" alternating events={stages} />"
         },
-        "filePath": "D:/owl.ai/repo/C-UI-KIT/packages/ui-kit/src/index.ts",
+        "filePath": "D:/OWL.AI/repo/C-UI-KIT/packages/ui-kit/src/index.ts",
         "description": "A vertical list of events: an activity log or a workflow's stages. Add\n`appearance=\"card\"` (and `alternating` for stages) for the bordered,\nzigzag layout SWIFTO uses.",
         "displayName": "Timeline",
         "methods": [],
@@ -11350,7 +11350,7 @@
         "tags": {
           "example": "<Accordion items={faqs.map((f) => ({ value: f.id, title: f.question, content: f.answer }))} />"
         },
-        "filePath": "D:/owl.ai/repo/C-UI-KIT/packages/ui-kit/src/index.ts",
+        "filePath": "D:/OWL.AI/repo/C-UI-KIT/packages/ui-kit/src/index.ts",
         "description": "Sections that expand and collapse, like an FAQ.",
         "displayName": "Accordion",
         "methods": [],
@@ -11562,7 +11562,7 @@
       "jsDocTags": {},
       "reactDocgenTypescript": {
         "tags": {},
-        "filePath": "D:/owl.ai/repo/C-UI-KIT/packages/ui-kit/src/index.ts",
+        "filePath": "D:/OWL.AI/repo/C-UI-KIT/packages/ui-kit/src/index.ts",
         "description": "",
         "displayName": "AppShell",
         "methods": [],
@@ -11868,6 +11868,170 @@
         }
       }
     },
+    "components-navigation-appswitcher": {
+      "id": "components-navigation-appswitcher",
+      "name": "AppSwitcher",
+      "path": "./src/stories/Navigation/AppSwitcher.stories.tsx",
+      "jsDocTags": {},
+      "description": "A header button that opens the list of InfraCivic apps. The list is the\nsame in every app and lives in the kit. Other apps open in a new tab.",
+      "reactDocgenTypescript": {
+        "tags": {
+          "example": "<AppSwitcher currentApp=\"civion\" links={{ civision: mainClaimUrl }} />"
+        },
+        "filePath": "D:/OWL.AI/repo/C-UI-KIT/packages/ui-kit/src/index.ts",
+        "description": "A header button that opens the list of InfraCivic apps. The list is the\nsame in every app and lives in the kit. Other apps open in a new tab.",
+        "displayName": "AppSwitcher",
+        "methods": [],
+        "props": {
+          "currentApp": {
+            "defaultValue": null,
+            "description": "The app this is rendered in. Its row is highlighted and opens in the same tab.",
+            "name": "currentApp",
+            "declarations": [
+              {
+                "fileName": "C-UI-KIT/packages/ui-kit/src/components/AppSwitcher/AppSwitcher.tsx",
+                "name": "TypeLiteral"
+              }
+            ],
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "AppSwitcherAppKey",
+              "value": [
+                {
+                  "value": "\"group\""
+                },
+                {
+                  "value": "\"portal\""
+                },
+                {
+                  "value": "\"swifto\""
+                },
+                {
+                  "value": "\"administration\""
+                },
+                {
+                  "value": "\"flowcraft\""
+                },
+                {
+                  "value": "\"athenaeum\""
+                },
+                {
+                  "value": "\"pavion\""
+                },
+                {
+                  "value": "\"civion\""
+                },
+                {
+                  "value": "\"civision\""
+                },
+                {
+                  "value": "\"more\""
+                }
+              ]
+            }
+          },
+          "links": {
+            "defaultValue": null,
+            "description": "URLs to use instead of the kit's own, per app, for environments on\nanother domain. An empty or missing one keeps the kit's URL. It doesn't\nturn on an app the kit has disabled.",
+            "name": "links",
+            "declarations": [
+              {
+                "fileName": "C-UI-KIT/packages/ui-kit/src/components/AppSwitcher/AppSwitcher.tsx",
+                "name": "TypeLiteral"
+              }
+            ],
+            "required": false,
+            "type": {
+              "name": "Partial<Record<AppSwitcherAppKey, string>>"
+            }
+          },
+          "icon": {
+            "defaultValue": {
+              "value": "<AppsIcon />"
+            },
+            "description": "The trigger button's icon.",
+            "name": "icon",
+            "declarations": [
+              {
+                "fileName": "C-UI-KIT/packages/ui-kit/src/components/AppSwitcher/AppSwitcher.tsx",
+                "name": "TypeLiteral"
+              }
+            ],
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            }
+          },
+          "aria-label": {
+            "defaultValue": {
+              "value": "'Switch app'"
+            },
+            "description": "Accessible name of the trigger.",
+            "name": "aria-label",
+            "declarations": [
+              {
+                "fileName": "C-UI-KIT/packages/ui-kit/src/components/AppSwitcher/AppSwitcher.tsx",
+                "name": "TypeLiteral"
+              }
+            ],
+            "required": false,
+            "type": {
+              "name": "string"
+            }
+          },
+          "className": {
+            "defaultValue": null,
+            "description": "Classes for the trigger button.",
+            "name": "className",
+            "declarations": [
+              {
+                "fileName": "C-UI-KIT/packages/ui-kit/src/components/AppSwitcher/AppSwitcher.tsx",
+                "name": "TypeLiteral"
+              }
+            ],
+            "required": false,
+            "type": {
+              "name": "string"
+            }
+          },
+          "contentClassName": {
+            "defaultValue": null,
+            "description": "Classes for the panel.",
+            "name": "contentClassName",
+            "declarations": [
+              {
+                "fileName": "C-UI-KIT/packages/ui-kit/src/components/AppSwitcher/AppSwitcher.tsx",
+                "name": "TypeLiteral"
+              }
+            ],
+            "required": false,
+            "type": {
+              "name": "string"
+            }
+          }
+        },
+        "exportName": "AppSwitcher"
+      },
+      "stories": [
+        {
+          "id": "components-navigation-appswitcher--playground",
+          "name": "Playground",
+          "snippet": "const Playground = () => <AppSwitcher currentApp=\"civion\" />;"
+        }
+      ],
+      "import": "import { AppSwitcher } from '@adhamaa/ui-kit';",
+      "docs": {
+        "components-navigation-appswitcher--docs": {
+          "id": "components-navigation-appswitcher--docs",
+          "name": "Docs",
+          "path": "./src/stories/Navigation/AppSwitcher.mdx",
+          "title": "Components/Navigation/AppSwitcher",
+          "content": "import { ArgTypes, Canvas, Controls, Meta, Source } from '@storybook/addon-docs/blocks'\nimport * as Stories from './AppSwitcher.stories'\n\n<Meta of={Stories} />\n\n# AppSwitcher\n\nThe header button that opens the list of InfraCivic apps. The list is the same in every app and is hardcoded in the kit.\n\n<Source language=\"tsx\" dark code={`import { AppSwitcher } from '@adhamaa/ui-kit'`} />\n\n<Canvas of={Stories.Playground} />\n\n## Playground\n\n<Controls of={Stories.Playground} />\n\n## Examples\n\n### In an app's header\n\n`currentApp` highlights the app you're in and opens it in the same tab. The others open in a new tab. `links` replaces the kit's URLs, which point at `infracivic.net`, so pass them from the app's env in any environment on another domain.\n\n<Source language=\"tsx\" dark code={`<AppSwitcher\n  currentApp=\"civion\"\n  links={{ civision: process.env.NEXT_PUBLIC_MAIN_CLAIM_APP_URL }}\n/>`} />\n\n### Adding a URL or turning an app on and off\n\nEdit `APP_GROUPS` in `packages/ui-kit/src/components/AppSwitcher/apps.tsx`, then release the kit. `disabled: true` greys an app out and stops it opening. An app with an empty `url` is greyed out too. `links` doesn't turn on an app that's disabled in the kit.\n\nThe list doesn't check what the user can access. Each app has to do that itself.\n\n## Props\n\n<ArgTypes of={Stories} />\n\n## Styling\n\n| Selector | Part |\n| --- | --- |\n| `.kit-button.kit-icon-button` | The trigger (`className` adds to it) |\n| `.kit-popover.kit-app-switcher` | The panel (`contentClassName` adds to it) |\n| `.kit-app-switcher__group` | A group of apps |\n| `.kit-app-switcher__app` | An app's row; `[data-current]` on the current one, `:disabled` when off |\n| `.kit-app-switcher__tile` | The logo tile |\n\nThe panel uses the app's own font. Logo tiles keep their colours in dark mode.\n\n## Accessibility\n\nThe panel is a [Popover](?path=/docs/components-overlays-popover--docs) named after the trigger that holds lists of links. The current app has `aria-current`. Disabled apps are disabled buttons.\n\n| Key | Does |\n| --- | --- |\n| Enter, Space | On the trigger, opens or closes the panel |\n| Tab | Moves through the apps, skipping disabled ones |\n| Escape | Closes the panel and returns focus to the trigger |\n\n## Related\n\n- **Popover**: a floating panel of any content.\n- **AppShell**: the page layout whose header this sits in.\n",
+          "summary": "# AppSwitcher The header button that opens the list of InfraCivic apps. The list is the sa..."
+        }
+      }
+    },
     "components-navigation-breadcrumb": {
       "id": "components-navigation-breadcrumb",
       "name": "Breadcrumb",
@@ -11878,7 +12042,7 @@
         "tags": {
           "example": "import Link from 'next/link'\n<Breadcrumb linkComponent={Link} items={[\n  { label: 'Packages', href: '/packages' },\n  { label: 'PKG-014' },\n]} />"
         },
-        "filePath": "D:/owl.ai/repo/C-UI-KIT/packages/ui-kit/src/index.ts",
+        "filePath": "D:/OWL.AI/repo/C-UI-KIT/packages/ui-kit/src/index.ts",
         "description": "Shows where the current page sits in the app. Framework-agnostic: pass\nyour router's link component as `linkComponent`.",
         "displayName": "Breadcrumb",
         "methods": [],
@@ -12028,7 +12192,7 @@
         "tags": {
           "example": "<Pagination total={12} page={page} onChange={setPage} />"
         },
-        "filePath": "D:/owl.ai/repo/C-UI-KIT/packages/ui-kit/src/index.ts",
+        "filePath": "D:/OWL.AI/repo/C-UI-KIT/packages/ui-kit/src/index.ts",
         "description": "Page links with previous and next buttons.",
         "displayName": "Pagination",
         "methods": [],
@@ -12201,7 +12365,7 @@
         "tags": {
           "example": "<Tabs\n  aria-label=\"Package\"\n  tabs={[\n    { value: 'summary', label: 'Summary', content: <Summary /> },\n    { value: 'routes', label: 'Routes', rightSection: <Badge>12</Badge>, content: <Routes /> },\n  ]}\n/>"
         },
-        "filePath": "D:/owl.ai/repo/C-UI-KIT/packages/ui-kit/src/index.ts",
+        "filePath": "D:/OWL.AI/repo/C-UI-KIT/packages/ui-kit/src/index.ts",
         "description": "Switches between panels of related content. Arrow keys move between tabs.",
         "displayName": "Tabs",
         "methods": [],
@@ -12472,7 +12636,7 @@
         "tags": {
           "example": "<ColorSchemeToggle />"
         },
-        "filePath": "D:/owl.ai/repo/C-UI-KIT/packages/ui-kit/src/index.ts",
+        "filePath": "D:/OWL.AI/repo/C-UI-KIT/packages/ui-kit/src/index.ts",
         "description": "Switches between light and dark. Replaces SWIFTO's `ColorSchemeSwitcher`.",
         "displayName": "ColorSchemeToggle",
         "methods": [],
@@ -12732,7 +12896,7 @@
         "tags": {
           "example": "<DataTable\n  title=\"Packages\"\n  data={packages}\n  columns={[\n    { field: 'name', headerName: 'Package' },\n    { field: 'contract_amount', headerName: 'Amount', type: 'currency' },\n  ]}\n  rowActions={({ rowData }) => ({\n    options: { type: 'tripleDot' },\n    items: [{ label: 'Open', onClick: () => open(rowData) }],\n  })}\n  buttons={[{ label: 'Add package', onClick: create }]}\n/>"
         },
-        "filePath": "D:/owl.ai/repo/C-UI-KIT/packages/ui-kit/src/table/index.ts",
+        "filePath": "D:/OWL.AI/repo/C-UI-KIT/packages/ui-kit/src/table/index.ts",
         "description": "A data table on AG Grid Community: a toolbar with title, search, refresh\nand buttons; row numbers; a row-action column; formatted numeric columns;\nand pagination, on the client or the server. It takes its colours from the\nkit theme, so it matches every other component.\n\nIts props mirror SWIFTO's `AgGridTable`, so moving a table over is mostly\na change of import.",
         "displayName": "DataTable",
         "methods": [],
@@ -13146,7 +13310,7 @@
         "tags": {
           "example": "<FormProvider {...methods}>\n  <FormFields fields={[\n    { name: 'name', label: 'Name', type: 'text', required: true },\n    { group: [\n      { name: 'start', label: 'Start', type: 'date' },\n      { name: 'end', label: 'End', type: 'date' },\n    ] },\n  ]} />\n</FormProvider>"
         },
-        "filePath": "D:/owl.ai/repo/C-UI-KIT/packages/ui-kit/src/form/index.ts",
+        "filePath": "D:/OWL.AI/repo/C-UI-KIT/packages/ui-kit/src/form/index.ts",
         "description": "Renders a form from a config: each entry becomes the matching RHF field.\nMust sit inside `<FormProvider>`.",
         "displayName": "FormFields",
         "methods": [],
@@ -13224,6 +13388,6 @@
   },
   "meta": {
     "docgen": "react-docgen-typescript",
-    "durationMs": 6027
+    "durationMs": 4141
   }
 }

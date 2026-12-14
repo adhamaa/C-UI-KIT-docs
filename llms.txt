@@ -1,4 +1,4 @@
-# C-UI-KIT (@adhamaa/ui-kit) v0.12.1
+# C-UI-KIT (@adhamaa/ui-kit) v0.13.0
 
 > Shared, themeable React 19 UI kit for INFRACIVIC apps, built on ui-sdk (behaviour and accessibility) with the kit's own CSS. Install `@adhamaa/ui-kit` only; it brings ui-sdk, so never install `@ui-sdk/*`. `@adhamaa/ui-kit/table` (DataTable) also needs `ag-grid-community` and `ag-grid-react`; `@adhamaa/ui-kit/form` (react-hook-form fields) needs `react-hook-form`; `@adhamaa/ui-kit/notifications` (NotificationInbox) needs `@novu/react`. Load `@adhamaa/ui-kit/styles.css` once and wrap the app in `UIKitProvider`.
 
@@ -54,6 +54,7 @@
 - [Timeline](https://adhamaa.github.io/C-UI-KIT-docs/llms/components/timeline.md): A vertical list of events: an activity log or a workflow's stages.
 - [Accordion](https://adhamaa.github.io/C-UI-KIT-docs/llms/components/accordion.md): Sections that expand and collapse, like an FAQ.
 - [AppShell](https://adhamaa.github.io/C-UI-KIT-docs/llms/components/app-shell.md): The page frame: a header, a sidebar, the main area and a footer.
+- [AppSwitcher](https://adhamaa.github.io/C-UI-KIT-docs/llms/components/app-switcher.md): A header button that opens the list of InfraCivic apps.
 - [Breadcrumb](https://adhamaa.github.io/C-UI-KIT-docs/llms/components/breadcrumb.md): Shows where the current page sits in the app.
 - [Pagination](https://adhamaa.github.io/C-UI-KIT-docs/llms/components/pagination.md): Page links with previous and next buttons.
 - [Tabs](https://adhamaa.github.io/C-UI-KIT-docs/llms/components/tabs.md): Switches between panels of related content.

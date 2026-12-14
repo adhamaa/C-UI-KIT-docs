@@ -7,7 +7,7 @@
 - **DataTable**, built on AG Grid Community, with a toolbar, row actions, number formatting and client or server pagination.
 - **Overlays:** `Dialog`, `ConfirmDialog`, `modals.open()`, `ActionMenu` (flat, or grouped under headings with descriptions), `Popover`, `toast()`.
 - **Display:** `Badge`, `Card`, `Breadcrumb`, `EmptyState`, `Timeline`, `ImagePreviewer`, `Pagination`, `Loader`, `Avatar`, `Skeleton`, `LoadingOverlay`.
-- **Layout and navigation:** `AppShell` (header, collapsible sidebar, main and footer), `Tabs`, `Accordion`, `Tooltip`, `ScrollArea`.
+- **Layout and navigation:** `AppShell` (header, collapsible sidebar, main and footer), `AppSwitcher` (the list of InfraCivic apps), `Tabs`, `Accordion`, `Tooltip`, `ScrollArea`.
 - **Notifications:** `NotificationInbox`, the shared Novu bell and inbox, from `@adhamaa/ui-kit/notifications`.
 
 The behaviour (keyboard handling, focus, ARIA) comes from [ui-sdk](https://www.npmjs.com/package/@ui-sdk/react). The kit adds a consistent look and simple, prop-based APIs on top.
