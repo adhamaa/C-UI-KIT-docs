@@ -1,4 +1,4 @@
-# C-UI-KIT (@adhamaa/ui-kit) v0.13.0
+# C-UI-KIT (@adhamaa/ui-kit) v0.14.0
 
 > Shared, themeable React 19 UI kit for INFRACIVIC apps, built on ui-sdk (behaviour and accessibility) with the kit's own CSS. Install `@adhamaa/ui-kit` only; it brings ui-sdk, so never install `@ui-sdk/*`. `@adhamaa/ui-kit/table` (DataTable) also needs `ag-grid-community` and `ag-grid-react`; `@adhamaa/ui-kit/form` (react-hook-form fields) needs `react-hook-form`; `@adhamaa/ui-kit/notifications` (NotificationInbox) needs `@novu/react`. Load `@adhamaa/ui-kit/styles.css` once and wrap the app in `UIKitProvider`.
 
@@ -16,7 +16,7 @@
 ## Components
 
 - [UIKitProvider](https://adhamaa.github.io/C-UI-KIT-docs/llms/components/uikit-provider.md): Applies a theme and hosts the toast region and modal stack.
-- [NotificationInbox](https://adhamaa.github.io/C-UI-KIT-docs/llms/components/notification-inbox.md): The notification bell and inbox every app uses.
+- [NotificationInbox](https://adhamaa.github.io/C-UI-KIT-docs/llms/components/notification-inbox.md): The notification bell every app uses.
 - [Button](https://adhamaa.github.io/C-UI-KIT-docs/llms/components/button.md): A button with the kit's variants.
 - [Checkbox](https://adhamaa.github.io/C-UI-KIT-docs/llms/components/checkbox.md): A checkbox with its label beside it.
 - [Chip](https://adhamaa.github.io/C-UI-KIT-docs/llms/components/chip.md): A pill that toggles on and off, for filters and tags.
@@ -60,6 +60,7 @@
 - [Tabs](https://adhamaa.github.io/C-UI-KIT-docs/llms/components/tabs.md): Switches between panels of related content.
 - [ColorSchemeToggle](https://adhamaa.github.io/C-UI-KIT-docs/llms/components/color-scheme-toggle.md): Switches between light and dark.
 - [DataTable](https://adhamaa.github.io/C-UI-KIT-docs/llms/components/data-table.md): A data table on AG Grid Community: a toolbar with title, search, refresh and buttons; row numbers; a row-action column; formatted numeric columns; and pagination, on the client or the server.
+- [NotificationList](https://adhamaa.github.io/C-UI-KIT-docs/llms/components/notification-list.md)
 - [FormFields](https://adhamaa.github.io/C-UI-KIT-docs/llms/components/form-fields.md): Renders a form from a config: each entry becomes the matching RHF field.
 
 ## Optional

@@ -620,13 +620,17 @@
 <header>
   <div class="wrap">
     <h1>Manifest Debugger</h1>
-    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><a class="filter-pill err" data-k="errors" href="#filter-errors">1/45 API error</a><a class="filter-pill info" data-k="infos" href="#filter-infos">3/45 infos</a><span class="filter-pill ok" aria-disabled="true">197 stories ok</span><a class="filter-pill info" data-k="story-warnings" href="#filter-story-warnings">15/197 incomplete snippets</a><a class="filter-pill ok" data-k="docs" href="#filter-docs">53 docs ok</a></div>
+    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><a class="filter-pill err" data-k="errors" href="#filter-errors">2/46 API errors</a><a class="filter-pill info" data-k="infos" href="#filter-infos">4/46 infos</a><span class="filter-pill ok" aria-disabled="true">199 stories ok</span><a class="filter-pill info" data-k="story-warnings" href="#filter-story-warnings">15/199 incomplete snippets</a><a class="filter-pill ok" data-k="docs" href="#filter-docs">53 docs ok</a></div>
   </div>
 </header>
 <main>
   <div class="wrap">
-    <div class="note ok" style="margin-bottom: 16px;">
-              Using <code>react-docgen-typescript</code>. Generation took <strong>4.1s</strong>.
+    <div class="note err" style="margin-bottom: 16px;">
+              <strong>Performance warning:</strong> <code>react-docgen-typescript</code> took <strong>17.1s</strong> to generate the manifest. This delay applies every time the manifest is used by an agent. Consider switching to the faster <code>react-docgen</code> in your <code>main.ts</code>:
+              <pre><code>typescript: {
+  reactDocgen: 'react-docgen',
+}</code></pre>
+              <a href="https://storybook.js.org/docs/api/main-config/main-config-typescript#reactdocgen" target="_blank">Learn more</a>
             </div>
     <h2 class="section-title">Components</h2>
     <div class="grid" role="list">
@@ -9081,6 +9085,100 @@ Built on [ui-sdk Combobox](https://ui-sdk.dev/docs/react/components/combobox) wi
   </div>
 </article>
 <article
+  id="components-notifications-notificationlist"
+  class="card 
+  has-error
+  has-info
+  no-story-error
+  no-story-warning
+  
+  no-doc-error"
+  role="listitem"
+  aria-label="NotificationList">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-err"></span> NotificationList</h2>
+      <div class="badges">
+        <label for="c-26-components-notifications-notificationlist-err" class="badge err as-toggle">API error</label>
+        <label for="c-26-components-notifications-notificationlist-info" class="badge info as-toggle">1 info</label>
+        <label for="c-26-components-notifications-notificationlist-stories" class="badge ok as-toggle">2 stories</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./src/stories/Notifications/NotificationList.stories.tsx">components-notifications-notificationlist · ./src/stories/Notifications/NotificationList.stories.tsx</div>
+    
+    
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  <input id="c-26-components-notifications-notificationlist-err" class="tg tg-err" type="checkbox" hidden />
+  <input id="c-26-components-notifications-notificationlist-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-26-components-notifications-notificationlist-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  
+
+  <div class="panels">
+    
+        <div class="panel panel-err">
+          
+    <div class="note err">
+      <div class="note-title">API error</div>
+      <div class="note-body"><pre><code>File: D:\owl.ai\repo\C-UI-KIT\packages\ui-kit\dist\notifications.js
+react-docgen-typescript did not return any component docs for this file.</code></pre></div>
+    </div>
+        </div>
+    
+        <div class="panel panel-info">
+          
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">No description found. Write a jsdoc comment such as /** Component description */.</div>
+    </div>
+        </div>
+    
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          <div class="note ok">
+                <div class="row">
+                  <span class="ex-name">Imports</span>
+                </div>
+                <pre><code>import { NotificationList } from '@adhamaa/ui-kit/notifications';</code></pre>
+              </div>
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Default</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              <div class="hint">The list inside every app&#39;s notification bell, and later InfraCivic&#39;s
+notifications page. Mark rows as read to move them to the Read tab.</div>
+              <pre><code>const Default = () =&gt; &lt;Demo initial={sample} /&gt;;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Empty</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Empty = () =&gt; &lt;Demo initial={[]} /&gt;;</code></pre>
+              
+            </div>
+        </div>
+    
+    
+  </div>
+</article>
+<article
   id="components-inputs-numberinput"
   class="card 
   no-error
@@ -9095,10 +9193,10 @@ Built on [ui-sdk Combobox](https://ui-sdk.dev/docs/react/components/combobox) wi
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> NumberInput</h2>
       <div class="badges">
-        <label for="c-26-components-inputs-numberinput-props" class="badge ok as-toggle">30 prop types</label>
+        <label for="c-27-components-inputs-numberinput-props" class="badge ok as-toggle">30 prop types</label>
         
-        <label for="c-26-components-inputs-numberinput-stories" class="badge ok as-toggle">6 stories</label>
-        <label for="c-26-components-inputs-numberinput-docs" class="badge ok as-toggle">1 doc</label>
+        <label for="c-27-components-inputs-numberinput-stories" class="badge ok as-toggle">6 stories</label>
+        <label for="c-27-components-inputs-numberinput-docs" class="badge ok as-toggle">1 doc</label>
         
       </div>
     </div>
@@ -9112,10 +9210,10 @@ formats for display, while the value stays a plain number.</div>
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
   
-  <input id="c-26-components-inputs-numberinput-stories" class="tg tg-stories" type="checkbox" hidden />
-  <input id="c-26-components-inputs-numberinput-docs" class="tg tg-docs" type="checkbox" hidden />
+  <input id="c-27-components-inputs-numberinput-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-27-components-inputs-numberinput-docs" class="tg tg-docs" type="checkbox" hidden />
   
-  <input id="c-26-components-inputs-numberinput-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-27-components-inputs-numberinput-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -9541,10 +9639,10 @@ The step buttons stay out of the Tab order, because the arrow keys do the same t
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> Pagination</h2>
       <div class="badges">
-        <label for="c-27-components-navigation-pagination-props" class="badge ok as-toggle">8 prop types</label>
+        <label for="c-28-components-navigation-pagination-props" class="badge ok as-toggle">8 prop types</label>
         
-        <label for="c-27-components-navigation-pagination-stories" class="badge ok as-toggle">3 stories</label>
-        <label for="c-27-components-navigation-pagination-docs" class="badge ok as-toggle">1 doc</label>
+        <label for="c-28-components-navigation-pagination-stories" class="badge ok as-toggle">3 stories</label>
+        <label for="c-28-components-navigation-pagination-docs" class="badge ok as-toggle">1 doc</label>
         
       </div>
     </div>
@@ -9557,10 +9655,10 @@ The step buttons stay out of the Tab order, because the arrow keys do the same t
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
   
-  <input id="c-27-components-navigation-pagination-stories" class="tg tg-stories" type="checkbox" hidden />
-  <input id="c-27-components-navigation-pagination-docs" class="tg tg-docs" type="checkbox" hidden />
+  <input id="c-28-components-navigation-pagination-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-28-components-navigation-pagination-docs" class="tg tg-docs" type="checkbox" hidden />
   
-  <input id="c-27-components-navigation-pagination-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-28-components-navigation-pagination-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -9764,10 +9862,10 @@ Built on [ui-sdk Pagination](https://ui-sdk.dev/docs/react/components/pagination
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> PasswordInput</h2>
       <div class="badges">
-        <label for="c-28-components-inputs-passwordinput-props" class="badge ok as-toggle">21 prop types</label>
+        <label for="c-29-components-inputs-passwordinput-props" class="badge ok as-toggle">21 prop types</label>
         
-        <label for="c-28-components-inputs-passwordinput-stories" class="badge ok as-toggle">3 stories</label>
-        <label for="c-28-components-inputs-passwordinput-docs" class="badge ok as-toggle">1 doc</label>
+        <label for="c-29-components-inputs-passwordinput-stories" class="badge ok as-toggle">3 stories</label>
+        <label for="c-29-components-inputs-passwordinput-docs" class="badge ok as-toggle">1 doc</label>
         
       </div>
     </div>
@@ -9780,10 +9878,10 @@ Built on [ui-sdk Pagination](https://ui-sdk.dev/docs/react/components/pagination
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
   
-  <input id="c-28-components-inputs-passwordinput-stories" class="tg tg-stories" type="checkbox" hidden />
-  <input id="c-28-components-inputs-passwordinput-docs" class="tg tg-docs" type="checkbox" hidden />
+  <input id="c-29-components-inputs-passwordinput-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-29-components-inputs-passwordinput-docs" class="tg tg-docs" type="checkbox" hidden />
   
-  <input id="c-28-components-inputs-passwordinput-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-29-components-inputs-passwordinput-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -10070,10 +10168,10 @@ Clicking the toggle with the mouse keeps the caret in the input.
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> Popover</h2>
       <div class="badges">
-        <label for="c-29-components-overlays-popover-props" class="badge ok as-toggle">14 prop types</label>
+        <label for="c-30-components-overlays-popover-props" class="badge ok as-toggle">14 prop types</label>
         
-        <label for="c-29-components-overlays-popover-stories" class="badge ok as-toggle">3 stories</label>
-        <label for="c-29-components-overlays-popover-docs" class="badge ok as-toggle">1 doc</label>
+        <label for="c-30-components-overlays-popover-stories" class="badge ok as-toggle">3 stories</label>
+        <label for="c-30-components-overlays-popover-docs" class="badge ok as-toggle">1 doc</label>
         
       </div>
     </div>
@@ -10088,10 +10186,10 @@ and focus returns to the trigger. Use `ActionMenu` for a list of actions.</div>
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
   
-  <input id="c-29-components-overlays-popover-stories" class="tg tg-stories" type="checkbox" hidden />
-  <input id="c-29-components-overlays-popover-docs" class="tg tg-docs" type="checkbox" hidden />
+  <input id="c-30-components-overlays-popover-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-30-components-overlays-popover-docs" class="tg tg-docs" type="checkbox" hidden />
   
-  <input id="c-29-components-overlays-popover-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-30-components-overlays-popover-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -10365,10 +10463,10 @@ Built on [ui-sdk Popover](https://ui-sdk.dev/docs/react/components/popover). The
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> RadioGroup</h2>
       <div class="badges">
-        <label for="c-30-components-inputs-radiogroup-props" class="badge ok as-toggle">18 prop types</label>
+        <label for="c-31-components-inputs-radiogroup-props" class="badge ok as-toggle">18 prop types</label>
         
-        <label for="c-30-components-inputs-radiogroup-stories" class="badge ok as-toggle">5 stories</label>
-        <label for="c-30-components-inputs-radiogroup-docs" class="badge ok as-toggle">1 doc</label>
+        <label for="c-31-components-inputs-radiogroup-stories" class="badge ok as-toggle">5 stories</label>
+        <label for="c-31-components-inputs-radiogroup-docs" class="badge ok as-toggle">1 doc</label>
         
       </div>
     </div>
@@ -10381,10 +10479,10 @@ Built on [ui-sdk Popover](https://ui-sdk.dev/docs/react/components/popover). The
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
   
-  <input id="c-30-components-inputs-radiogroup-stories" class="tg tg-stories" type="checkbox" hidden />
-  <input id="c-30-components-inputs-radiogroup-docs" class="tg tg-docs" type="checkbox" hidden />
+  <input id="c-31-components-inputs-radiogroup-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-31-components-inputs-radiogroup-docs" class="tg tg-docs" type="checkbox" hidden />
   
-  <input id="c-30-components-inputs-radiogroup-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-31-components-inputs-radiogroup-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -10703,10 +10801,10 @@ Built on [ui-sdk Radio](https://ui-sdk.dev/docs/react/components/radio), which f
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> ScrollArea</h2>
       <div class="badges">
-        <label for="c-31-components-data-display-scrollarea-props" class="badge ok as-toggle">6 prop types</label>
+        <label for="c-32-components-data-display-scrollarea-props" class="badge ok as-toggle">6 prop types</label>
         
-        <label for="c-31-components-data-display-scrollarea-stories" class="badge ok as-toggle">2 stories · 2 incomplete</label>
-        <label for="c-31-components-data-display-scrollarea-docs" class="badge ok as-toggle">1 doc</label>
+        <label for="c-32-components-data-display-scrollarea-stories" class="badge ok as-toggle">2 stories · 2 incomplete</label>
+        <label for="c-32-components-data-display-scrollarea-docs" class="badge ok as-toggle">1 doc</label>
         
       </div>
     </div>
@@ -10719,10 +10817,10 @@ Built on [ui-sdk Radio](https://ui-sdk.dev/docs/react/components/radio), which f
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
   
-  <input id="c-31-components-data-display-scrollarea-stories" class="tg tg-stories" type="checkbox" hidden />
-  <input id="c-31-components-data-display-scrollarea-docs" class="tg tg-docs" type="checkbox" hidden />
+  <input id="c-32-components-data-display-scrollarea-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-32-components-data-display-scrollarea-docs" class="tg tg-docs" type="checkbox" hidden />
   
-  <input id="c-31-components-data-display-scrollarea-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-32-components-data-display-scrollarea-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -10915,10 +11013,10 @@ Built on [ui-sdk Scroll Area](https://ui-sdk.dev/docs/react/components/scroll-ar
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> SearchInput</h2>
       <div class="badges">
-        <label for="c-32-components-inputs-searchinput-props" class="badge ok as-toggle">22 prop types</label>
+        <label for="c-33-components-inputs-searchinput-props" class="badge ok as-toggle">22 prop types</label>
         
-        <label for="c-32-components-inputs-searchinput-stories" class="badge ok as-toggle">3 stories</label>
-        <label for="c-32-components-inputs-searchinput-docs" class="badge ok as-toggle">1 doc</label>
+        <label for="c-33-components-inputs-searchinput-stories" class="badge ok as-toggle">3 stories</label>
+        <label for="c-33-components-inputs-searchinput-docs" class="badge ok as-toggle">1 doc</label>
         
       </div>
     </div>
@@ -10932,10 +11030,10 @@ debounced `onSearch`.</div>
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
   
-  <input id="c-32-components-inputs-searchinput-stories" class="tg tg-stories" type="checkbox" hidden />
-  <input id="c-32-components-inputs-searchinput-docs" class="tg tg-docs" type="checkbox" hidden />
+  <input id="c-33-components-inputs-searchinput-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-33-components-inputs-searchinput-docs" class="tg tg-docs" type="checkbox" hidden />
   
-  <input id="c-32-components-inputs-searchinput-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-33-components-inputs-searchinput-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -11215,10 +11313,10 @@ Built on [ui-sdk Input](https://ui-sdk.dev/docs/react/components/input). The inp
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> SegmentedControl</h2>
       <div class="badges">
-        <label for="c-33-components-inputs-segmentedcontrol-props" class="badge ok as-toggle">18 prop types</label>
+        <label for="c-34-components-inputs-segmentedcontrol-props" class="badge ok as-toggle">18 prop types</label>
         
-        <label for="c-33-components-inputs-segmentedcontrol-stories" class="badge ok as-toggle">5 stories</label>
-        <label for="c-33-components-inputs-segmentedcontrol-docs" class="badge ok as-toggle">1 doc</label>
+        <label for="c-34-components-inputs-segmentedcontrol-stories" class="badge ok as-toggle">5 stories</label>
+        <label for="c-34-components-inputs-segmentedcontrol-docs" class="badge ok as-toggle">1 doc</label>
         
       </div>
     </div>
@@ -11231,10 +11329,10 @@ Built on [ui-sdk Input](https://ui-sdk.dev/docs/react/components/input). The inp
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
   
-  <input id="c-33-components-inputs-segmentedcontrol-stories" class="tg tg-stories" type="checkbox" hidden />
-  <input id="c-33-components-inputs-segmentedcontrol-docs" class="tg tg-docs" type="checkbox" hidden />
+  <input id="c-34-components-inputs-segmentedcontrol-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-34-components-inputs-segmentedcontrol-docs" class="tg tg-docs" type="checkbox" hidden />
   
-  <input id="c-33-components-inputs-segmentedcontrol-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-34-components-inputs-segmentedcontrol-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -11536,10 +11634,10 @@ Built on [ui-sdk Segmented Control](https://ui-sdk.dev/docs/react/components/seg
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> Select</h2>
       <div class="badges">
-        <label for="c-34-components-combobox-select-props" class="badge ok as-toggle">29 prop types</label>
+        <label for="c-35-components-combobox-select-props" class="badge ok as-toggle">29 prop types</label>
         
-        <label for="c-34-components-combobox-select-stories" class="badge ok as-toggle">11 stories</label>
-        <label for="c-34-components-combobox-select-docs" class="badge ok as-toggle">1 doc</label>
+        <label for="c-35-components-combobox-select-stories" class="badge ok as-toggle">11 stories</label>
+        <label for="c-35-components-combobox-select-docs" class="badge ok as-toggle">1 doc</label>
         
       </div>
     </div>
@@ -11554,10 +11652,10 @@ server-side search and infinite scroll.</div>
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
   
-  <input id="c-34-components-combobox-select-stories" class="tg tg-stories" type="checkbox" hidden />
-  <input id="c-34-components-combobox-select-docs" class="tg tg-docs" type="checkbox" hidden />
+  <input id="c-35-components-combobox-select-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-35-components-combobox-select-docs" class="tg tg-docs" type="checkbox" hidden />
   
-  <input id="c-34-components-combobox-select-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-35-components-combobox-select-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -12332,10 +12430,10 @@ If a Select has no visible `label`, give it an `aria-label`.
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> Skeleton</h2>
       <div class="badges">
-        <label for="c-35-components-feedback-skeleton-props" class="badge ok as-toggle">7 prop types</label>
+        <label for="c-36-components-feedback-skeleton-props" class="badge ok as-toggle">7 prop types</label>
         
-        <label for="c-35-components-feedback-skeleton-stories" class="badge ok as-toggle">3 stories</label>
-        <label for="c-35-components-feedback-skeleton-docs" class="badge ok as-toggle">1 doc</label>
+        <label for="c-36-components-feedback-skeleton-stories" class="badge ok as-toggle">3 stories</label>
+        <label for="c-36-components-feedback-skeleton-docs" class="badge ok as-toggle">1 doc</label>
         
       </div>
     </div>
@@ -12348,10 +12446,10 @@ If a Select has no visible `label`, give it an `aria-label`.
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
   
-  <input id="c-35-components-feedback-skeleton-stories" class="tg tg-stories" type="checkbox" hidden />
-  <input id="c-35-components-feedback-skeleton-docs" class="tg tg-docs" type="checkbox" hidden />
+  <input id="c-36-components-feedback-skeleton-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-36-components-feedback-skeleton-docs" class="tg tg-docs" type="checkbox" hidden />
   
-  <input id="c-35-components-feedback-skeleton-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-36-components-feedback-skeleton-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -12567,10 +12665,10 @@ Skeletons are hidden from screen readers (`aria-hidden`). Tell assistive technol
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> Switch</h2>
       <div class="badges">
-        <label for="c-36-components-inputs-switch-props" class="badge ok as-toggle">19 prop types</label>
+        <label for="c-37-components-inputs-switch-props" class="badge ok as-toggle">19 prop types</label>
         
-        <label for="c-36-components-inputs-switch-stories" class="badge ok as-toggle">4 stories</label>
-        <label for="c-36-components-inputs-switch-docs" class="badge ok as-toggle">1 doc</label>
+        <label for="c-37-components-inputs-switch-stories" class="badge ok as-toggle">4 stories</label>
+        <label for="c-37-components-inputs-switch-docs" class="badge ok as-toggle">1 doc</label>
         
       </div>
     </div>
@@ -12584,10 +12682,10 @@ Skeletons are hidden from screen readers (`aria-hidden`). Tell assistive technol
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
   
-  <input id="c-36-components-inputs-switch-stories" class="tg tg-stories" type="checkbox" hidden />
-  <input id="c-36-components-inputs-switch-docs" class="tg tg-docs" type="checkbox" hidden />
+  <input id="c-37-components-inputs-switch-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-37-components-inputs-switch-docs" class="tg tg-docs" type="checkbox" hidden />
   
-  <input id="c-36-components-inputs-switch-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-37-components-inputs-switch-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -12856,10 +12954,10 @@ Built on [ui-sdk Switch](https://ui-sdk.dev/docs/react/components/switch), which
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> Tabs</h2>
       <div class="badges">
-        <label for="c-37-components-navigation-tabs-props" class="badge ok as-toggle">12 prop types</label>
+        <label for="c-38-components-navigation-tabs-props" class="badge ok as-toggle">12 prop types</label>
         
-        <label for="c-37-components-navigation-tabs-stories" class="badge ok as-toggle">6 stories · 6 incomplete</label>
-        <label for="c-37-components-navigation-tabs-docs" class="badge ok as-toggle">1 doc</label>
+        <label for="c-38-components-navigation-tabs-stories" class="badge ok as-toggle">6 stories · 6 incomplete</label>
+        <label for="c-38-components-navigation-tabs-docs" class="badge ok as-toggle">1 doc</label>
         
       </div>
     </div>
@@ -12872,10 +12970,10 @@ Built on [ui-sdk Switch](https://ui-sdk.dev/docs/react/components/switch), which
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
   
-  <input id="c-37-components-navigation-tabs-stories" class="tg tg-stories" type="checkbox" hidden />
-  <input id="c-37-components-navigation-tabs-docs" class="tg tg-docs" type="checkbox" hidden />
+  <input id="c-38-components-navigation-tabs-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-38-components-navigation-tabs-docs" class="tg tg-docs" type="checkbox" hidden />
   
-  <input id="c-37-components-navigation-tabs-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-38-components-navigation-tabs-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -13292,10 +13390,10 @@ Built on [ui-sdk Tabs](https://ui-sdk.dev/docs/react/components/tabs), which fol
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> Textarea</h2>
       <div class="badges">
-        <label for="c-38-components-inputs-textarea-props" class="badge ok as-toggle">21 prop types</label>
+        <label for="c-39-components-inputs-textarea-props" class="badge ok as-toggle">21 prop types</label>
         
-        <label for="c-38-components-inputs-textarea-stories" class="badge ok as-toggle">4 stories</label>
-        <label for="c-38-components-inputs-textarea-docs" class="badge ok as-toggle">1 doc</label>
+        <label for="c-39-components-inputs-textarea-stories" class="badge ok as-toggle">4 stories</label>
+        <label for="c-39-components-inputs-textarea-docs" class="badge ok as-toggle">1 doc</label>
         
       </div>
     </div>
@@ -13308,10 +13406,10 @@ Built on [ui-sdk Tabs](https://ui-sdk.dev/docs/react/components/tabs), which fol
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
   
-  <input id="c-38-components-inputs-textarea-stories" class="tg tg-stories" type="checkbox" hidden />
-  <input id="c-38-components-inputs-textarea-docs" class="tg tg-docs" type="checkbox" hidden />
+  <input id="c-39-components-inputs-textarea-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-39-components-inputs-textarea-docs" class="tg tg-docs" type="checkbox" hidden />
   
-  <input id="c-38-components-inputs-textarea-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-39-components-inputs-textarea-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -13613,10 +13711,10 @@ Built on [ui-sdk Textarea](https://ui-sdk.dev/docs/react/components/textarea). I
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> TextInput</h2>
       <div class="badges">
-        <label for="c-39-components-inputs-textinput-props" class="badge ok as-toggle">20 prop types</label>
+        <label for="c-40-components-inputs-textinput-props" class="badge ok as-toggle">20 prop types</label>
         
-        <label for="c-39-components-inputs-textinput-stories" class="badge ok as-toggle">6 stories</label>
-        <label for="c-39-components-inputs-textinput-docs" class="badge ok as-toggle">1 doc</label>
+        <label for="c-40-components-inputs-textinput-stories" class="badge ok as-toggle">6 stories</label>
+        <label for="c-40-components-inputs-textinput-docs" class="badge ok as-toggle">1 doc</label>
         
       </div>
     </div>
@@ -13629,10 +13727,10 @@ Built on [ui-sdk Textarea](https://ui-sdk.dev/docs/react/components/textarea). I
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
   
-  <input id="c-39-components-inputs-textinput-stories" class="tg tg-stories" type="checkbox" hidden />
-  <input id="c-39-components-inputs-textinput-docs" class="tg tg-docs" type="checkbox" hidden />
+  <input id="c-40-components-inputs-textinput-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-40-components-inputs-textinput-docs" class="tg tg-docs" type="checkbox" hidden />
   
-  <input id="c-39-components-inputs-textinput-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-40-components-inputs-textinput-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -14036,10 +14134,10 @@ Built on [ui-sdk Input](https://ui-sdk.dev/docs/react/components/input) and [Fie
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> TimeInput</h2>
       <div class="badges">
-        <label for="c-40-components-dates-timeinput-props" class="badge ok as-toggle">21 prop types</label>
+        <label for="c-41-components-dates-timeinput-props" class="badge ok as-toggle">21 prop types</label>
         
-        <label for="c-40-components-dates-timeinput-stories" class="badge ok as-toggle">4 stories</label>
-        <label for="c-40-components-dates-timeinput-docs" class="badge ok as-toggle">1 doc</label>
+        <label for="c-41-components-dates-timeinput-stories" class="badge ok as-toggle">4 stories</label>
+        <label for="c-41-components-dates-timeinput-docs" class="badge ok as-toggle">1 doc</label>
         
       </div>
     </div>
@@ -14052,10 +14150,10 @@ Built on [ui-sdk Input](https://ui-sdk.dev/docs/react/components/input) and [Fie
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
   
-  <input id="c-40-components-dates-timeinput-stories" class="tg tg-stories" type="checkbox" hidden />
-  <input id="c-40-components-dates-timeinput-docs" class="tg tg-docs" type="checkbox" hidden />
+  <input id="c-41-components-dates-timeinput-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-41-components-dates-timeinput-docs" class="tg tg-docs" type="checkbox" hidden />
   
-  <input id="c-40-components-dates-timeinput-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-41-components-dates-timeinput-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -14338,10 +14436,10 @@ Built on [ui-sdk Time Input](https://ui-sdk.dev/docs/react/components/time-input
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> Timeline</h2>
       <div class="badges">
-        <label for="c-41-components-data-display-timeline-props" class="badge ok as-toggle">10 prop types</label>
+        <label for="c-42-components-data-display-timeline-props" class="badge ok as-toggle">10 prop types</label>
         
-        <label for="c-41-components-data-display-timeline-stories" class="badge ok as-toggle">6 stories</label>
-        <label for="c-41-components-data-display-timeline-docs" class="badge ok as-toggle">1 doc</label>
+        <label for="c-42-components-data-display-timeline-stories" class="badge ok as-toggle">6 stories</label>
+        <label for="c-42-components-data-display-timeline-docs" class="badge ok as-toggle">1 doc</label>
         
       </div>
     </div>
@@ -14356,10 +14454,10 @@ zigzag layout SWIFTO uses.</div>
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
   
-  <input id="c-41-components-data-display-timeline-stories" class="tg tg-stories" type="checkbox" hidden />
-  <input id="c-41-components-data-display-timeline-docs" class="tg tg-docs" type="checkbox" hidden />
+  <input id="c-42-components-data-display-timeline-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-42-components-data-display-timeline-docs" class="tg tg-docs" type="checkbox" hidden />
   
-  <input id="c-41-components-data-display-timeline-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-42-components-data-display-timeline-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -14865,10 +14963,10 @@ Built on [ui-sdk Timeline](https://ui-sdk.dev/docs/react/components/timeline). I
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> Toaster</h2>
       <div class="badges">
-        <label for="c-42-components-overlays-toast-props" class="badge ok as-toggle">4 prop types</label>
+        <label for="c-43-components-overlays-toast-props" class="badge ok as-toggle">4 prop types</label>
         
-        <label for="c-42-components-overlays-toast-stories" class="badge ok as-toggle">4 stories</label>
-        <label for="c-42-components-overlays-toast-docs" class="badge ok as-toggle">1 doc</label>
+        <label for="c-43-components-overlays-toast-stories" class="badge ok as-toggle">4 stories</label>
+        <label for="c-43-components-overlays-toast-docs" class="badge ok as-toggle">1 doc</label>
         
       </div>
     </div>
@@ -14882,10 +14980,10 @@ with `withToaster={false}`.</div>
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
   
-  <input id="c-42-components-overlays-toast-stories" class="tg tg-stories" type="checkbox" hidden />
-  <input id="c-42-components-overlays-toast-docs" class="tg tg-docs" type="checkbox" hidden />
+  <input id="c-43-components-overlays-toast-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-43-components-overlays-toast-docs" class="tg tg-docs" type="checkbox" hidden />
   
-  <input id="c-42-components-overlays-toast-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-43-components-overlays-toast-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -15177,10 +15275,10 @@ Built on [ui-sdk Toast](https://ui-sdk.dev/docs/react/components/toast). Toasts 
     <div class="title">
       <h2><span class="status-dot dot-err"></span> Tokens</h2>
       <div class="badges">
-        <label for="c-43-tokens-err" class="badge err as-toggle">API error</label>
-        <label for="c-43-tokens-info" class="badge info as-toggle">2 infos</label>
-        <label for="c-43-tokens-stories" class="badge ok as-toggle">5 stories</label>
-        <label for="c-43-tokens-docs" class="badge ok as-toggle">1 doc</label>
+        <label for="c-44-tokens-err" class="badge err as-toggle">API error</label>
+        <label for="c-44-tokens-info" class="badge info as-toggle">2 infos</label>
+        <label for="c-44-tokens-stories" class="badge ok as-toggle">5 stories</label>
+        <label for="c-44-tokens-docs" class="badge ok as-toggle">1 doc</label>
         
       </div>
     </div>
@@ -15191,10 +15289,10 @@ Built on [ui-sdk Toast](https://ui-sdk.dev/docs/react/components/toast). Toasts 
   </div>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
-  <input id="c-43-tokens-err" class="tg tg-err" type="checkbox" hidden />
-  <input id="c-43-tokens-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-43-tokens-stories" class="tg tg-stories" type="checkbox" hidden />
-  <input id="c-43-tokens-docs" class="tg tg-docs" type="checkbox" hidden />
+  <input id="c-44-tokens-err" class="tg tg-err" type="checkbox" hidden />
+  <input id="c-44-tokens-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-44-tokens-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-44-tokens-docs" class="tg tg-docs" type="checkbox" hidden />
   
   
 
@@ -15678,10 +15776,10 @@ Buttons, inputs and selects of the same `size` share a height, so they line up i
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> Tooltip</h2>
       <div class="badges">
-        <label for="c-44-components-overlays-tooltip-props" class="badge ok as-toggle">10 prop types</label>
+        <label for="c-45-components-overlays-tooltip-props" class="badge ok as-toggle">10 prop types</label>
         
-        <label for="c-44-components-overlays-tooltip-stories" class="badge ok as-toggle">5 stories</label>
-        <label for="c-44-components-overlays-tooltip-docs" class="badge ok as-toggle">1 doc</label>
+        <label for="c-45-components-overlays-tooltip-stories" class="badge ok as-toggle">5 stories</label>
+        <label for="c-45-components-overlays-tooltip-docs" class="badge ok as-toggle">1 doc</label>
         
       </div>
     </div>
@@ -15695,10 +15793,10 @@ screens.</div>
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
   
-  <input id="c-44-components-overlays-tooltip-stories" class="tg tg-stories" type="checkbox" hidden />
-  <input id="c-44-components-overlays-tooltip-docs" class="tg tg-docs" type="checkbox" hidden />
+  <input id="c-45-components-overlays-tooltip-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-45-components-overlays-tooltip-docs" class="tg tg-docs" type="checkbox" hidden />
   
-  <input id="c-44-components-overlays-tooltip-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-45-components-overlays-tooltip-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -15943,6 +16041,110 @@ Built on [ui-sdk Tooltip](https://ui-sdk.dev/docs/react/components/tooltip). By 
 </article>
     </div>
     <div class="error-groups" role="region" aria-label="API error groups">
+        <section class="group">
+          <input id="react-docgen-typescript-found-no-component-docs-toggle" class="group-tg" type="checkbox" hidden />
+          <label for="react-docgen-typescript-found-no-component-docs-toggle" class="group-header">
+            <span class="caret">▸</span>
+            <span class="group-title">react-docgen-typescript found no component docs</span>
+            <span class="group-count">1</span>
+          </label>
+          <div class="group-cards">
+<article
+  
+  class="card 
+  has-error
+  has-info
+  no-story-error
+  no-story-warning
+  
+  no-doc-error"
+  role="listitem"
+  aria-label="NotificationList">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-err"></span> NotificationList</h2>
+      <div class="badges">
+        <label for="c-error-0-components-notifications-notificationlist-err" class="badge err as-toggle">API error</label>
+        <label for="c-error-0-components-notifications-notificationlist-info" class="badge info as-toggle">1 info</label>
+        <label for="c-error-0-components-notifications-notificationlist-stories" class="badge ok as-toggle">2 stories</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./src/stories/Notifications/NotificationList.stories.tsx">components-notifications-notificationlist · ./src/stories/Notifications/NotificationList.stories.tsx</div>
+    
+    
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  <input id="c-error-0-components-notifications-notificationlist-err" class="tg tg-err" type="checkbox" hidden />
+  <input id="c-error-0-components-notifications-notificationlist-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-error-0-components-notifications-notificationlist-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  
+
+  <div class="panels">
+    
+        <div class="panel panel-err">
+          
+    <div class="note err">
+      <div class="note-title">API error</div>
+      <div class="note-body"><pre><code>File: D:\owl.ai\repo\C-UI-KIT\packages\ui-kit\dist\notifications.js
+react-docgen-typescript did not return any component docs for this file.</code></pre></div>
+    </div>
+        </div>
+    
+        <div class="panel panel-info">
+          
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">No description found. Write a jsdoc comment such as /** Component description */.</div>
+    </div>
+        </div>
+    
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          <div class="note ok">
+                <div class="row">
+                  <span class="ex-name">Imports</span>
+                </div>
+                <pre><code>import { NotificationList } from '@adhamaa/ui-kit/notifications';</code></pre>
+              </div>
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Default</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              <div class="hint">The list inside every app&#39;s notification bell, and later InfraCivic&#39;s
+notifications page. Mark rows as read to move them to the Read tab.</div>
+              <pre><code>const Default = () =&gt; &lt;Demo initial={sample} /&gt;;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Empty</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Empty = () =&gt; &lt;Demo initial={[]} /&gt;;</code></pre>
+              
+            </div>
+        </div>
+    
+    
+  </div>
+</article></div>
+        </section>
+      
         <section class="group">
           <input id="no-component-found-toggle" class="group-tg" type="checkbox" hidden />
           <label for="no-component-found-toggle" class="group-header">
@@ -16496,7 +16698,7 @@ Buttons, inputs and selects of the same `size` share a height, so they line up i
 - **Overlays:** `Dialog`, `ConfirmDialog`, `modals.open()`, `ActionMenu` (flat, or grouped under headings with descriptions), `Popover`, `toast()`.
 - **Display:** `Badge`, `Card`, `Breadcrumb`, `EmptyState`, `Timeline`, `ImagePreviewer`, `Pagination`, `Loader`, `Avatar`, `Skeleton`, `LoadingOverlay`.
 - **Layout and navigation:** `AppShell` (header, collapsible sidebar, main and footer), `AppSwitcher` (the list of InfraCivic apps), `Tabs`, `Accordion`, `Tooltip`, `ScrollArea`.
-- **Notifications:** `NotificationInbox`, the shared Novu bell and inbox, from `@adhamaa/ui-kit/notifications`.
+- **Notifications:** `NotificationInbox`, the shared Novu bell showing each app&#39;s own notifications, and `NotificationList`, from `@adhamaa/ui-kit/notifications`.
 
 The behaviour (keyboard handling, focus, ARIA) comes from [ui-sdk](https://www.npmjs.com/package/@ui-sdk/react). The kit adds a consistent look and simple, prop-based APIs on top.
 
@@ -16591,7 +16793,7 @@ Three parts of the kit live in their own entry points and need a library the kit
 | --- | --- |
 | `@adhamaa/ui-kit/table` (`DataTable`) | `yarn add ag-grid-community ag-grid-react` (35 or 36) |
 | `@adhamaa/ui-kit/form` (`RHF*` fields, `FormFields`, `FormDialog`) | `yarn add react-hook-form` (7.50 or newer) |
-| `@adhamaa/ui-kit/notifications` (`NotificationInbox`) | `yarn add @novu/react` (3.21 or newer) |
+| `@adhamaa/ui-kit/notifications` (`NotificationInbox`, `NotificationList`) | `yarn add @novu/react` (3.21 or newer) |
 
 If you import one of these without its library, the build fails with a &quot;module not found&quot; error naming the package to add.
 
@@ -16643,7 +16845,7 @@ The package has four entry points, so an app that never uses tables, react-hook-
 | `…/ui-kit` | Theme, fields, overlays, display | (ui-sdk is included) |
 | `…/ui-kit/form` | `RHF*` fields, `FormFields`, `FormDialog` | react-hook-form |
 | `…/ui-kit/table` | `DataTable`, AG Grid theme, cell editors | AG Grid |
-| `…/ui-kit/notifications` | `NotificationInbox` | `@novu/react` |
+| `…/ui-kit/notifications` | `NotificationInbox`, `NotificationList` | `@novu/react` |
 </code></pre>
           </div>
         </div>
@@ -17268,7 +17470,7 @@ export function Providers({ children }: { children: React.ReactNode }) {
       </div>
     </div>
     <div class="meta" title="./src/stories/Notifications/NotificationInbox.mdx">components-notifications-notificationinbox--docs · ./src/stories/Notifications/NotificationInbox.mdx</div>
-    <div># NotificationInbox The notification bell and inbox every app uses. It shows the signed-in...</div>
+    <div># NotificationInbox The notification bell every app uses. It shows the signed-in user&#39;s no...</div>
   </div>
 
   <!-- Hidden toggles must be siblings BEFORE .panels -->
@@ -17287,11 +17489,11 @@ import { NotificationInbox } from &#39;@adhamaa/ui-kit/notifications&#39;
 
 # NotificationInbox
 
-The notification bell and inbox every app uses. It shows the signed-in user&#39;s notifications from every app in their tenant, sent through the shared Novu workflow by `@adhamaa/notify`, and follows the kit theme and colour scheme.
+The notification bell every app uses. It shows the signed-in user&#39;s notifications from **this app only** in their tenant, sent through the shared Novu workflow by `@adhamaa/notify`. The bell shows the unread count and opens [NotificationList](?path=/story/components-notifications-notificationlist--default) in a popover: Unread and Read tabs, rows grouped under Today and Older, &quot;Mark as read&quot; and &quot;Mark all as read&quot;. It follows the kit theme and colour scheme.
 
 &lt;Source language=&quot;tsx&quot; dark code={`import { NotificationInbox } from &#39;@adhamaa/ui-kit/notifications&#39;`} /&gt;
 
-There is no live example on this page: the inbox needs a Novu environment and a signed-in subscriber.
+There is no live example on this page: the inbox needs a Novu environment and a signed-in subscriber. The [NotificationList](?path=/story/components-notifications-notificationlist--default) story shows the list it opens.
 
 ## Install
 
@@ -17364,10 +17566,7 @@ export function NotificationBell() {
       contextHash={subscriber.contextHash}
       backendUrl={process.env.NEXT_PUBLIC_NOVU_API_URL}
       socketUrl={process.env.NEXT_PUBLIC_NOVU_WS_URL}
-      apps={[
-        { key: &#39;civion&#39;, label: &#39;Subcon Claim&#39; },
-        { key: &#39;civision&#39;, label: &#39;Main Claim&#39; },
-      ]}
+      app=&quot;civion&quot;
       onNavigate={(path) =&gt; router.push(path)}
     /&gt;
   )
@@ -17378,7 +17577,10 @@ export function NotificationBell() {
 
 - **Tenant:** the inbox sends `{ tenant }` as its Novu context, and Novu shows only notifications triggered with exactly the same context. `@adhamaa/notify` triggers with that context, so a user who belongs to two tenants sees only the current one&#39;s.
 - **HMAC:** pass `subscriberHash` and `contextHash` once HMAC is on in the Novu environment. Without them, a Novu environment with HMAC on rejects the inbox.
-- **Tabs:** with `apps`, the inbox shows an &quot;All&quot; tab, then one tab per app that keeps notifications whose `payload.app` equals the app&#39;s `key`. Leave `apps` out for a single list. Rename the first tab with `allTabLabel`.
+- **This app only:** the inbox, its unread count and &quot;Mark all as read&quot; keep only notifications whose `payload.app` equals `app`. The keys are `civion` (subcon claims), `civision` (main claims and works), `swifto` and `user-management`. Pass an array, such as `app={[&#39;civion&#39;, &#39;civision&#39;]}`, for a portal that shows several apps.
+- **Tabs:** Unread lists unread notifications and Read the read ones, newest first, grouped under Today and Older. More load as the list scrolls.
+- **Opening a row** marks it read, closes the popover and hands its link to `onNavigate`. &quot;Mark as read&quot; and &quot;Mark all as read&quot; keep the popover open.
+- **Live:** new notifications and the unread count update over Novu&#39;s websocket, without a reload.
 - **Links:** a notification&#39;s `redirect_url` is handed to `onNavigate`. Use the router for paths inside the app, and `window.location.assign` for links to another app.
 - **Region:** Novu Cloud US is the default. Set `backendUrl` and `socketUrl` for another region or a self-hosted Novu.
 
@@ -17388,31 +17590,20 @@ export function NotificationBell() {
 
 ## Styling
 
-The inbox maps Novu&#39;s colour variables onto the kit&#39;s CSS variables (`--ui-background`, `--ui-primary`, `--ui-radius`…), so it follows `defineTheme()` and dark mode with nothing extra. The mapping is exported as `kitInboxVariables`.
+The bell and list use the kit&#39;s CSS variables, so they follow `defineTheme()` and dark mode with nothing extra: `--ui-primary` for the selected tab and the links, `--kit-info` for the unread dot, `--ui-border` for the read dot. Pass `className` for the bell button.
 
-To change one thing, pass Novu `appearance`. It&#39;s merged over the kit theme, and its `variables` over `kitInboxVariables`:
-
-```tsx
-&lt;NotificationInbox {...props} appearance={{ variables: { colorPrimary: &#39;#b58b2c&#39; } }} /&gt;
-```
-
-`localization` takes Novu&#39;s text overrides, to translate the inbox:
-
-```tsx
-&lt;NotificationInbox {...props} allTabLabel=&quot;Semua&quot; localization={{ &#39;inbox.filters.labels.default&#39;: &#39;Peti masuk&#39; }} /&gt;
-```
-
-### Helpers
+### Exports
 
 | Export | What it is |
 | --- | --- |
-| `kitInboxVariables` | Novu `appearance.variables` pointing at the kit&#39;s CSS variables |
-| `inboxTabs(apps, allTabLabel?)` | The Novu `tabs` the inbox builds from `apps`, for apps that render Novu&#39;s `Inbox` themselves |
-| `NotificationApp` | The type of one `apps` entry: `{ key, label }` |
+| `NotificationList` | The list on its own, fed with `NotificationItem`s, for a page such as InfraCivic&#39;s notifications |
+| `formatNotificationDate(date, now?)` | &quot;March 3&quot; this year, &quot;March 3, 2025&quot; before |
+| `splitByDay(items, now?)` | Splits items into Today and Older |
+| `decodeEntities(text)` | Undoes the HTML escaping Novu applies to text |
 
 ## Accessibility
 
-Built on Novu&#39;s [Inbox](https://docs.novu.co/platform/inbox/overview). The bell is a button with an unread count, and the inbox opens as a popover you can move through and close from the keyboard.
+Built on Novu&#39;s React hooks and the kit&#39;s `Popover` and `Tabs`. The bell is a button named with the unread count (&quot;Notifications, 3 unread&quot;). The popover closes on Escape and returns focus to the bell, arrow keys move between the tabs, and every row and link is a button.
 
 ## Related
 

@@ -36,7 +36,7 @@ Three parts of the kit live in their own entry points and need a library the kit
 | --- | --- |
 | `@adhamaa/ui-kit/table` (`DataTable`) | `yarn add ag-grid-community ag-grid-react` (35 or 36) |
 | `@adhamaa/ui-kit/form` (`RHF*` fields, `FormFields`, `FormDialog`) | `yarn add react-hook-form` (7.50 or newer) |
-| `@adhamaa/ui-kit/notifications` (`NotificationInbox`) | `yarn add @novu/react` (3.21 or newer) |
+| `@adhamaa/ui-kit/notifications` (`NotificationInbox`, `NotificationList`) | `yarn add @novu/react` (3.21 or newer) |
 
 If you import one of these without its library, the build fails with a "module not found" error naming the package to add.
 
@@ -88,6 +88,6 @@ The package has four entry points, so an app that never uses tables, react-hook-
 | `…/ui-kit` | Theme, fields, overlays, display | (ui-sdk is included) |
 | `…/ui-kit/form` | `RHF*` fields, `FormFields`, `FormDialog` | react-hook-form |
 | `…/ui-kit/table` | `DataTable`, AG Grid theme, cell editors | AG Grid |
-| `…/ui-kit/notifications` | `NotificationInbox` | `@novu/react` |
+| `…/ui-kit/notifications` | `NotificationInbox`, `NotificationList` | `@novu/react` |
 
 Web page: https://adhamaa.github.io/C-UI-KIT-docs/?path=/docs/getting-started--docs

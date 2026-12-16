@@ -1,4 +1,4 @@
-# C-UI-KIT (@adhamaa/ui-kit) v0.13.0
+# C-UI-KIT (@adhamaa/ui-kit) v0.14.0
 
 > Shared, themeable React 19 UI kit for INFRACIVIC apps, built on ui-sdk (behaviour and accessibility) with the kit's own CSS. Install `@adhamaa/ui-kit` only; it brings ui-sdk, so never install `@ui-sdk/*`. `@adhamaa/ui-kit/table` (DataTable) also needs `ag-grid-community` and `ag-grid-react`; `@adhamaa/ui-kit/form` (react-hook-form fields) needs `react-hook-form`; `@adhamaa/ui-kit/notifications` (NotificationInbox) needs `@novu/react`. Load `@adhamaa/ui-kit/styles.css` once and wrap the app in `UIKitProvider`.
 
@@ -12,7 +12,7 @@
 - **Overlays:** `Dialog`, `ConfirmDialog`, `modals.open()`, `ActionMenu` (flat, or grouped under headings with descriptions), `Popover`, `toast()`.
 - **Display:** `Badge`, `Card`, `Breadcrumb`, `EmptyState`, `Timeline`, `ImagePreviewer`, `Pagination`, `Loader`, `Avatar`, `Skeleton`, `LoadingOverlay`.
 - **Layout and navigation:** `AppShell` (header, collapsible sidebar, main and footer), `AppSwitcher` (the list of InfraCivic apps), `Tabs`, `Accordion`, `Tooltip`, `ScrollArea`.
-- **Notifications:** `NotificationInbox`, the shared Novu bell and inbox, from `@adhamaa/ui-kit/notifications`.
+- **Notifications:** `NotificationInbox`, the shared Novu bell showing each app's own notifications, and `NotificationList`, from `@adhamaa/ui-kit/notifications`.
 
 The behaviour (keyboard handling, focus, ARIA) comes from [ui-sdk](https://www.npmjs.com/package/@ui-sdk/react). The kit adds a consistent look and simple, prop-based APIs on top.
 
@@ -78,7 +78,7 @@ Three parts of the kit live in their own entry points and need a library the kit
 | --- | --- |
 | `@adhamaa/ui-kit/table` (`DataTable`) | `yarn add ag-grid-community ag-grid-react` (35 or 36) |
 | `@adhamaa/ui-kit/form` (`RHF*` fields, `FormFields`, `FormDialog`) | `yarn add react-hook-form` (7.50 or newer) |
-| `@adhamaa/ui-kit/notifications` (`NotificationInbox`) | `yarn add @novu/react` (3.21 or newer) |
+| `@adhamaa/ui-kit/notifications` (`NotificationInbox`, `NotificationList`) | `yarn add @novu/react` (3.21 or newer) |
 
 If you import one of these without its library, the build fails with a "module not found" error naming the package to add.
 
@@ -130,7 +130,7 @@ The package has four entry points, so an app that never uses tables, react-hook-
 | `…/ui-kit` | Theme, fields, overlays, display | (ui-sdk is included) |
 | `…/ui-kit/form` | `RHF*` fields, `FormFields`, `FormDialog` | react-hook-form |
 | `…/ui-kit/table` | `DataTable`, AG Grid theme, cell editors | AG Grid |
-| `…/ui-kit/notifications` | `NotificationInbox` | `@novu/react` |
+| `…/ui-kit/notifications` | `NotificationInbox`, `NotificationList` | `@novu/react` |
 
 Web page: https://adhamaa.github.io/C-UI-KIT-docs/?path=/docs/getting-started--docs
 
@@ -600,13 +600,13 @@ Web page: https://adhamaa.github.io/C-UI-KIT-docs/?path=/docs/components-theming
 
 # NotificationInbox
 
-The notification bell and inbox every app uses. It shows the signed-in user's notifications from every app in their tenant, sent through the shared Novu workflow by `@adhamaa/notify`, and follows the kit theme and colour scheme.
+The notification bell every app uses. It shows the signed-in user's notifications from **this app only** in their tenant, sent through the shared Novu workflow by `@adhamaa/notify`. The bell shows the unread count and opens [NotificationList](?path=/story/components-notifications-notificationlist--default) in a popover: Unread and Read tabs, rows grouped under Today and Older, "Mark as read" and "Mark all as read". It follows the kit theme and colour scheme.
 
 ```tsx
 import { NotificationInbox } from '@adhamaa/ui-kit/notifications'
 ```
 
-There is no live example on this page: the inbox needs a Novu environment and a signed-in subscriber.
+There is no live example on this page: the inbox needs a Novu environment and a signed-in subscriber. The [NotificationList](?path=/story/components-notifications-notificationlist--default) story shows the list it opens.
 
 ## Install
 
@@ -679,10 +679,7 @@ export function NotificationBell() {
       contextHash={subscriber.contextHash}
       backendUrl={process.env.NEXT_PUBLIC_NOVU_API_URL}
       socketUrl={process.env.NEXT_PUBLIC_NOVU_WS_URL}
-      apps={[
-        { key: 'civion', label: 'Subcon Claim' },
-        { key: 'civision', label: 'Main Claim' },
-      ]}
+      app="civion"
       onNavigate={(path) => router.push(path)}
     />
   )
@@ -693,7 +690,10 @@ export function NotificationBell() {
 
 - **Tenant:** the inbox sends `{ tenant }` as its Novu context, and Novu shows only notifications triggered with exactly the same context. `@adhamaa/notify` triggers with that context, so a user who belongs to two tenants sees only the current one's.
 - **HMAC:** pass `subscriberHash` and `contextHash` once HMAC is on in the Novu environment. Without them, a Novu environment with HMAC on rejects the inbox.
-- **Tabs:** with `apps`, the inbox shows an "All" tab, then one tab per app that keeps notifications whose `payload.app` equals the app's `key`. Leave `apps` out for a single list. Rename the first tab with `allTabLabel`.
+- **This app only:** the inbox, its unread count and "Mark all as read" keep only notifications whose `payload.app` equals `app`. The keys are `civion` (subcon claims), `civision` (main claims and works), `swifto` and `user-management`. Pass an array, such as `app={['civion', 'civision']}`, for a portal that shows several apps.
+- **Tabs:** Unread lists unread notifications and Read the read ones, newest first, grouped under Today and Older. More load as the list scrolls.
+- **Opening a row** marks it read, closes the popover and hands its link to `onNavigate`. "Mark as read" and "Mark all as read" keep the popover open.
+- **Live:** new notifications and the unread count update over Novu's websocket, without a reload.
 - **Links:** a notification's `redirect_url` is handed to `onNavigate`. Use the router for paths inside the app, and `window.location.assign` for links to another app.
 - **Region:** Novu Cloud US is the default. Set `backendUrl` and `socketUrl` for another region or a self-hosted Novu.
 
@@ -703,31 +703,20 @@ See the props of `NotificationInbox` on the docs page or in its TypeScript types
 
 ## Styling
 
-The inbox maps Novu's colour variables onto the kit's CSS variables (`--ui-background`, `--ui-primary`, `--ui-radius`…), so it follows `defineTheme()` and dark mode with nothing extra. The mapping is exported as `kitInboxVariables`.
+The bell and list use the kit's CSS variables, so they follow `defineTheme()` and dark mode with nothing extra: `--ui-primary` for the selected tab and the links, `--kit-info` for the unread dot, `--ui-border` for the read dot. Pass `className` for the bell button.
 
-To change one thing, pass Novu `appearance`. It's merged over the kit theme, and its `variables` over `kitInboxVariables`:
-
-```tsx
-<NotificationInbox {...props} appearance={{ variables: { colorPrimary: '#b58b2c' } }} />
-```
-
-`localization` takes Novu's text overrides, to translate the inbox:
-
-```tsx
-<NotificationInbox {...props} allTabLabel="Semua" localization={{ 'inbox.filters.labels.default': 'Peti masuk' }} />
-```
-
-### Helpers
+### Exports
 
 | Export | What it is |
 | --- | --- |
-| `kitInboxVariables` | Novu `appearance.variables` pointing at the kit's CSS variables |
-| `inboxTabs(apps, allTabLabel?)` | The Novu `tabs` the inbox builds from `apps`, for apps that render Novu's `Inbox` themselves |
-| `NotificationApp` | The type of one `apps` entry: `{ key, label }` |
+| `NotificationList` | The list on its own, fed with `NotificationItem`s, for a page such as InfraCivic's notifications |
+| `formatNotificationDate(date, now?)` | "March 3" this year, "March 3, 2025" before |
+| `splitByDay(items, now?)` | Splits items into Today and Older |
+| `decodeEntities(text)` | Undoes the HTML escaping Novu applies to text |
 
 ## Accessibility
 
-Built on Novu's [Inbox](https://docs.novu.co/platform/inbox/overview). The bell is a button with an unread count, and the inbox opens as a popover you can move through and close from the keyboard.
+Built on Novu's React hooks and the kit's `Popover` and `Tabs`. The bell is a button named with the unread count ("Notifications, 3 unread"). The popover closes on Escape and returns focus to the bell, arrow keys move between the tabs, and every row and link is a button.
 
 ## Related
 
@@ -8798,6 +8787,20 @@ const SearchFilters = () => <DataTable
 - **ActionMenu**: the row ⋮ menu.
 
 Web page: https://adhamaa.github.io/C-UI-KIT-docs/?path=/docs/components-table-datatable--docs
+
+---
+
+# NotificationList
+
+Import: `import { NotificationList } from '@adhamaa/ui-kit/notifications'`
+
+
+
+## Props
+
+
+
+Web page: https://adhamaa.github.io/C-UI-KIT-docs/?path=/docs/components-notifications-notificationlist
 
 ---
 
