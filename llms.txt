@@ -60,7 +60,7 @@
 - [Tabs](https://adhamaa.github.io/C-UI-KIT-docs/llms/components/tabs.md): Switches between panels of related content.
 - [ColorSchemeToggle](https://adhamaa.github.io/C-UI-KIT-docs/llms/components/color-scheme-toggle.md): Switches between light and dark.
 - [DataTable](https://adhamaa.github.io/C-UI-KIT-docs/llms/components/data-table.md): A data table on AG Grid Community: a toolbar with title, search, refresh and buttons; row numbers; a row-action column; formatted numeric columns; and pagination, on the client or the server.
-- [NotificationList](https://adhamaa.github.io/C-UI-KIT-docs/llms/components/notification-list.md)
+- [NotificationList](https://adhamaa.github.io/C-UI-KIT-docs/llms/components/notification-list.md): The notification list every app shows: Unread and Read tabs, rows grouped under Today and Older, "Mark as read" per unread row and "Mark all as read".
 - [FormFields](https://adhamaa.github.io/C-UI-KIT-docs/llms/components/form-fields.md): Renders a form from a config: each entry becomes the matching RHF field.
 
 ## Optional

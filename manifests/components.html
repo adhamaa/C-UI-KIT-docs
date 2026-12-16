@@ -620,17 +620,13 @@
 <header>
   <div class="wrap">
     <h1>Manifest Debugger</h1>
-    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><a class="filter-pill err" data-k="errors" href="#filter-errors">2/46 API errors</a><a class="filter-pill info" data-k="infos" href="#filter-infos">4/46 infos</a><span class="filter-pill ok" aria-disabled="true">199 stories ok</span><a class="filter-pill info" data-k="story-warnings" href="#filter-story-warnings">15/199 incomplete snippets</a><a class="filter-pill ok" data-k="docs" href="#filter-docs">53 docs ok</a></div>
+    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><a class="filter-pill err" data-k="errors" href="#filter-errors">2/46 API errors</a><a class="filter-pill info" data-k="infos" href="#filter-infos">4/46 infos</a><span class="filter-pill ok" aria-disabled="true">199 stories ok</span><a class="filter-pill info" data-k="story-warnings" href="#filter-story-warnings">15/199 incomplete snippets</a><a class="filter-pill ok" data-k="docs" href="#filter-docs">54 docs ok</a></div>
   </div>
 </header>
 <main>
   <div class="wrap">
-    <div class="note err" style="margin-bottom: 16px;">
-              <strong>Performance warning:</strong> <code>react-docgen-typescript</code> took <strong>17.1s</strong> to generate the manifest. This delay applies every time the manifest is used by an agent. Consider switching to the faster <code>react-docgen</code> in your <code>main.ts</code>:
-              <pre><code>typescript: {
-  reactDocgen: 'react-docgen',
-}</code></pre>
-              <a href="https://storybook.js.org/docs/api/main-config/main-config-typescript#reactdocgen" target="_blank">Learn more</a>
+    <div class="note ok" style="margin-bottom: 16px;">
+              Using <code>react-docgen-typescript</code>. Generation took <strong>5.2s</strong>.
             </div>
     <h2 class="section-title">Components</h2>
     <div class="grid" role="list">
@@ -9102,7 +9098,7 @@ Built on [ui-sdk Combobox](https://ui-sdk.dev/docs/react/components/combobox) wi
         <label for="c-26-components-notifications-notificationlist-err" class="badge err as-toggle">API error</label>
         <label for="c-26-components-notifications-notificationlist-info" class="badge info as-toggle">1 info</label>
         <label for="c-26-components-notifications-notificationlist-stories" class="badge ok as-toggle">2 stories</label>
-        
+        <label for="c-26-components-notifications-notificationlist-docs" class="badge ok as-toggle">1 doc</label>
         
       </div>
     </div>
@@ -9116,7 +9112,7 @@ Built on [ui-sdk Combobox](https://ui-sdk.dev/docs/react/components/combobox) wi
   <input id="c-26-components-notifications-notificationlist-err" class="tg tg-err" type="checkbox" hidden />
   <input id="c-26-components-notifications-notificationlist-info" class="tg tg-info" type="checkbox" hidden />
   <input id="c-26-components-notifications-notificationlist-stories" class="tg tg-stories" type="checkbox" hidden />
-  
+  <input id="c-26-components-notifications-notificationlist-docs" class="tg tg-docs" type="checkbox" hidden />
   
   
 
@@ -9175,6 +9171,120 @@ notifications page. Mark rows as read to move them to the Read tab.</div>
             </div>
         </div>
     
+        <div class="panel panel-docs">
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Docs</span>
+                <span class="badge ok">doc ok</span>
+              </div>
+              <div class="hint">./src/stories/Notifications/NotificationList.mdx</div>
+              <div># NotificationList The notification list every app shows: Unread and Read tabs, rows group...</div>
+              <div class="mdx-content"><pre><code>import { Canvas, Meta, Source } from &#39;@storybook/addon-docs/blocks&#39;
+import * as Stories from &#39;./NotificationList.stories&#39;
+
+&lt;Meta of={Stories} /&gt;
+
+# NotificationList
+
+The notification list every app shows: Unread and Read tabs, rows grouped under Today and Older, &quot;Mark as read&quot; per unread row and &quot;Mark all as read&quot;. It only draws. [NotificationInbox](?path=/docs/components-notifications-notificationinbox--docs) connects it to Novu and puts it in the bell&#39;s popover. Use the list on its own for a full page, such as InfraCivic&#39;s notifications page, and feed it from anywhere.
+
+&lt;Source
+  language=&quot;tsx&quot;
+  dark
+  code={`import { NotificationList } from &#39;@adhamaa/ui-kit/notifications&#39;`}
+/&gt;
+
+&lt;Canvas of={Stories.Default} /&gt;
+
+## Usage
+
+The list is controlled: you hold the tab and pass the rows for that tab, newest first. Each handler you pass turns on its control. Leave out `onMarkRead` and rows have no &quot;Mark as read&quot;.
+
+```tsx
+import {
+  type NotificationItem,
+  NotificationList,
+  type NotificationTab,
+} from &#39;@adhamaa/ui-kit/notifications&#39;
+
+const [tab, setTab] = useState&lt;NotificationTab&gt;(&#39;unread&#39;)
+
+&lt;NotificationList
+  tab={tab}
+  onTabChange={setTab}
+  items={items.filter((item) =&gt; item.unread === (tab === &#39;unread&#39;))}
+  onOpen={(item) =&gt; {
+    markRead(item.id)
+    if (item.link) router.push(item.link)
+  }}
+  onMarkRead={(item) =&gt; markRead(item.id)}
+  onMarkAllRead={markAllRead}
+  hasMore={hasMore}
+  onLoadMore={fetchMore}
+/&gt;
+```
+
+A row is a `NotificationItem`:
+
+```ts
+type NotificationItem = {
+  id: string
+  title: string
+  body?: string
+  createdAt: string // ISO timestamp
+  unread: boolean
+  link?: string // passed back to onOpen
+}
+```
+
+### Empty
+
+With no rows, the tab says &quot;No unread notifications&quot; or &quot;No read notifications&quot;.
+
+&lt;Canvas of={Stories.Empty} /&gt;
+
+## How it works
+
+- **Groups:** rows from today (local time) go under Today, the rest under Older. Rows keep the order you pass.
+- **Dates:** &quot;March 3&quot; this year, &quot;March 3, 2025&quot; in earlier years. Pass `now` to fix the reference time in tests and stories.
+- **Mark all as read** shows only in the Unread tab, and only when it has rows.
+- **Load more:** with `hasMore`, `onLoadMore` runs when the end of the list scrolls into view. Without IntersectionObserver it shows a &quot;Load more&quot; button instead.
+- **Text:** titles and bodies are shown as text, never as HTML. HTML entities such as `&amp;amp;` are decoded first, so Novu&#39;s escaped text reads normally.
+
+## Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `tab` (required) | `&#39;unread&#39; \| &#39;read&#39;` | | The selected tab |
+| `onTabChange` (required) | `(tab) =&gt; void` | | Called when the user picks a tab |
+| `items` (required) | `readonly NotificationItem[]` | | Rows of the current tab, newest first |
+| `onOpen` | `(item) =&gt; void` | | Called when a row is clicked |
+| `onMarkRead` | `(item) =&gt; void` | | Shows &quot;Mark as read&quot; on unread rows |
+| `onMarkAllRead` | `() =&gt; void` | | Shows &quot;Mark all as read&quot; in the Unread tab when it has rows |
+| `loading` | `boolean` | `false` | Shows a loading state instead of the empty message |
+| `hasMore` | `boolean` | `false` | More rows can be loaded |
+| `onLoadMore` | `() =&gt; void` | | Loads the next page |
+| `heading` | `ReactNode` | `&#39;Notifications&#39;` | The heading above the tabs |
+| `now` | `Date` | now | Reference time for Today/Older and the date format |
+| `className` | `string` | | Class for the root element |
+
+## Styling
+
+The list uses the kit&#39;s CSS variables, so it follows `defineTheme()` and dark mode: `--ui-primary` for the selected tab and the links, `--kit-info` for the unread dot and `--ui-border` for the read dot. Its classes start with `kit-notifications` (the list) and `kit-notification` (a row).
+
+## Accessibility
+
+The tabs are the kit&#39;s `Tabs`, labelled &quot;Notification status&quot;, and arrow keys move between them. Today and Older are headings that label their groups. Each row is a button, and &quot;Mark as read&quot; is a separate button beside it.
+
+## Related
+
+- **NotificationInbox**: the bell that wraps this list and connects it to Novu.
+- **Tabs** and **Popover**: what the list and the bell are built from.
+</code></pre></div>
+            </div>
+        </div>
     
   </div>
 </article>
@@ -16067,7 +16177,7 @@ Built on [ui-sdk Tooltip](https://ui-sdk.dev/docs/react/components/tooltip). By 
         <label for="c-error-0-components-notifications-notificationlist-err" class="badge err as-toggle">API error</label>
         <label for="c-error-0-components-notifications-notificationlist-info" class="badge info as-toggle">1 info</label>
         <label for="c-error-0-components-notifications-notificationlist-stories" class="badge ok as-toggle">2 stories</label>
-        
+        <label for="c-error-0-components-notifications-notificationlist-docs" class="badge ok as-toggle">1 doc</label>
         
       </div>
     </div>
@@ -16081,7 +16191,7 @@ Built on [ui-sdk Tooltip](https://ui-sdk.dev/docs/react/components/tooltip). By 
   <input id="c-error-0-components-notifications-notificationlist-err" class="tg tg-err" type="checkbox" hidden />
   <input id="c-error-0-components-notifications-notificationlist-info" class="tg tg-info" type="checkbox" hidden />
   <input id="c-error-0-components-notifications-notificationlist-stories" class="tg tg-stories" type="checkbox" hidden />
-  
+  <input id="c-error-0-components-notifications-notificationlist-docs" class="tg tg-docs" type="checkbox" hidden />
   
   
 
@@ -16140,6 +16250,120 @@ notifications page. Mark rows as read to move them to the Read tab.</div>
             </div>
         </div>
     
+        <div class="panel panel-docs">
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Docs</span>
+                <span class="badge ok">doc ok</span>
+              </div>
+              <div class="hint">./src/stories/Notifications/NotificationList.mdx</div>
+              <div># NotificationList The notification list every app shows: Unread and Read tabs, rows group...</div>
+              <div class="mdx-content"><pre><code>import { Canvas, Meta, Source } from &#39;@storybook/addon-docs/blocks&#39;
+import * as Stories from &#39;./NotificationList.stories&#39;
+
+&lt;Meta of={Stories} /&gt;
+
+# NotificationList
+
+The notification list every app shows: Unread and Read tabs, rows grouped under Today and Older, &quot;Mark as read&quot; per unread row and &quot;Mark all as read&quot;. It only draws. [NotificationInbox](?path=/docs/components-notifications-notificationinbox--docs) connects it to Novu and puts it in the bell&#39;s popover. Use the list on its own for a full page, such as InfraCivic&#39;s notifications page, and feed it from anywhere.
+
+&lt;Source
+  language=&quot;tsx&quot;
+  dark
+  code={`import { NotificationList } from &#39;@adhamaa/ui-kit/notifications&#39;`}
+/&gt;
+
+&lt;Canvas of={Stories.Default} /&gt;
+
+## Usage
+
+The list is controlled: you hold the tab and pass the rows for that tab, newest first. Each handler you pass turns on its control. Leave out `onMarkRead` and rows have no &quot;Mark as read&quot;.
+
+```tsx
+import {
+  type NotificationItem,
+  NotificationList,
+  type NotificationTab,
+} from &#39;@adhamaa/ui-kit/notifications&#39;
+
+const [tab, setTab] = useState&lt;NotificationTab&gt;(&#39;unread&#39;)
+
+&lt;NotificationList
+  tab={tab}
+  onTabChange={setTab}
+  items={items.filter((item) =&gt; item.unread === (tab === &#39;unread&#39;))}
+  onOpen={(item) =&gt; {
+    markRead(item.id)
+    if (item.link) router.push(item.link)
+  }}
+  onMarkRead={(item) =&gt; markRead(item.id)}
+  onMarkAllRead={markAllRead}
+  hasMore={hasMore}
+  onLoadMore={fetchMore}
+/&gt;
+```
+
+A row is a `NotificationItem`:
+
+```ts
+type NotificationItem = {
+  id: string
+  title: string
+  body?: string
+  createdAt: string // ISO timestamp
+  unread: boolean
+  link?: string // passed back to onOpen
+}
+```
+
+### Empty
+
+With no rows, the tab says &quot;No unread notifications&quot; or &quot;No read notifications&quot;.
+
+&lt;Canvas of={Stories.Empty} /&gt;
+
+## How it works
+
+- **Groups:** rows from today (local time) go under Today, the rest under Older. Rows keep the order you pass.
+- **Dates:** &quot;March 3&quot; this year, &quot;March 3, 2025&quot; in earlier years. Pass `now` to fix the reference time in tests and stories.
+- **Mark all as read** shows only in the Unread tab, and only when it has rows.
+- **Load more:** with `hasMore`, `onLoadMore` runs when the end of the list scrolls into view. Without IntersectionObserver it shows a &quot;Load more&quot; button instead.
+- **Text:** titles and bodies are shown as text, never as HTML. HTML entities such as `&amp;amp;` are decoded first, so Novu&#39;s escaped text reads normally.
+
+## Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `tab` (required) | `&#39;unread&#39; \| &#39;read&#39;` | | The selected tab |
+| `onTabChange` (required) | `(tab) =&gt; void` | | Called when the user picks a tab |
+| `items` (required) | `readonly NotificationItem[]` | | Rows of the current tab, newest first |
+| `onOpen` | `(item) =&gt; void` | | Called when a row is clicked |
+| `onMarkRead` | `(item) =&gt; void` | | Shows &quot;Mark as read&quot; on unread rows |
+| `onMarkAllRead` | `() =&gt; void` | | Shows &quot;Mark all as read&quot; in the Unread tab when it has rows |
+| `loading` | `boolean` | `false` | Shows a loading state instead of the empty message |
+| `hasMore` | `boolean` | `false` | More rows can be loaded |
+| `onLoadMore` | `() =&gt; void` | | Loads the next page |
+| `heading` | `ReactNode` | `&#39;Notifications&#39;` | The heading above the tabs |
+| `now` | `Date` | now | Reference time for Today/Older and the date format |
+| `className` | `string` | | Class for the root element |
+
+## Styling
+
+The list uses the kit&#39;s CSS variables, so it follows `defineTheme()` and dark mode: `--ui-primary` for the selected tab and the links, `--kit-info` for the unread dot and `--ui-border` for the read dot. Its classes start with `kit-notifications` (the list) and `kit-notification` (a row).
+
+## Accessibility
+
+The tabs are the kit&#39;s `Tabs`, labelled &quot;Notification status&quot;, and arrow keys move between them. Today and Older are headings that label their groups. Each row is a button, and &quot;Mark as read&quot; is a separate button beside it.
+
+## Related
+
+- **NotificationInbox**: the bell that wraps this list and connects it to Novu.
+- **Tabs** and **Popover**: what the list and the bell are built from.
+</code></pre></div>
+            </div>
+        </div>
     
   </div>
 </article></div>
